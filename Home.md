@@ -89,6 +89,7 @@ Please use [https://karafka.io/docs](https://karafka.io/docs).
 * [Virtual Partitions](Pro-Virtual-Partitions)
 * [Delayed Topics](Pro-Delayed-Topics)
 * [Long-Running Jobs](Pro-Long-Running-Jobs)
+* [Expiring Messages](Pro-Expiring-Messages)
 * [Enhanced Dead Letter Queue](Pro-Enhanced-Dead-Letter-Queue)
 * [Enhanced Active Job](Pro-Enhanced-Active-Job)
 * [Enhanced Scheduler](Pro-Enhanced-Scheduler)
