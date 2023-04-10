@@ -90,10 +90,7 @@ Please use [https://karafka.io/docs](https://karafka.io/docs).
 * [Delayed Topics](Pro-Delayed-Topics)
 * [Long-Running Jobs](Pro-Long-Running-Jobs)
 * [Expiring Messages](Pro-Expiring-Messages)
-<<<<<<< HEAD
 * [Rate Limiting](Pro-Rate-Limiting)
-=======
->>>>>>> e5e0c7ec365fb53c60dd084f98d396707026e633
 * [Enhanced Dead Letter Queue](Pro-Enhanced-Dead-Letter-Queue)
 * [Enhanced Active Job](Pro-Enhanced-Active-Job)
 * [Enhanced Scheduler](Pro-Enhanced-Scheduler)
