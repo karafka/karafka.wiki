@@ -87,6 +87,7 @@ Please use [https://karafka.io/docs](https://karafka.io/docs).
 78. [Can I use `rdkafka` and `karafka-rdkafka` together in the same project?](#can-i-use-rdkafka-and-karafka-rdkafka-together-in-the-same-project)
 79. [Does using consumer `#seek` resets the committed offset?](#does-using-consumer-seek-resets-the-committed-offset)
 80. [Is it recommended to use public consumer methods from outside the consumer?](#is-it-recommended-to-use-public-consumer-methods-from-outside-the-consumer)
+81. [Why do I see `SASL authentication error` after AWS MSK finished the `Heal cluster` operation?](#tba)
 
 ## Does Karafka require Ruby on Rails?
 
@@ -533,7 +534,7 @@ To avoid this behavior and instead write immediately to stdout, you can set it t
 $stdout.sync = true
 ```
 
-You can read more about sync [here](https://ruby-doc.org/3.2.0/IO.html#method-i-sync-3D).
+You can read more about sync [here](https://ruby-doc.org/3.2.0/IO.html#method-i-sync).
 
 
 ## Why is increasing `concurrency` not helping upon a sudden burst of messages?
@@ -1054,3 +1055,11 @@ In general, it is not recommended to use public consumer methods from outside th
 Karafka is designed to handle the concurrent processing of messages. Directly calling consumer methods from outside the consumer could result in race conditions or other concurrency issues if not done carefully.
 
 The only exception is when you are using Karafka instrumentation API. However, it is still not recommended to invoke any methods or operations that would result in consumer state changes.
+
+## Why do I see `SASL authentication error` after AWS MSK finished the `Heal cluster` operation?
+
+Healing means that Amazon MSK is running an internal operation, like replacing an unhealthy broker. For example, the broker might be unresponsive. During this stage, under certain circumstances, the MSK permissions may be not restored correctly. We recommend that you reassign them back if the problem persists.
+
+## 
+
+
