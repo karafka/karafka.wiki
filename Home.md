@@ -83,6 +83,7 @@ Please use [https://karafka.io/docs](https://karafka.io/docs).
 * [Pro Support](Pro-Support)
 * [Security](Pro-Security)
 * [Enterprise](Pro-Enterprise)
+* [Enterprise Workshop Session](Pro-Enterprise-Workshop)
 
 ### Features and enhancements
 
