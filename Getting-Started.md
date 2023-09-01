@@ -12,8 +12,8 @@ Please use [https://karafka.io/docs](https://karafka.io/docs).
 2. Add Karafka to your Gemfile:
 
 ```bash
-# Make sure to install Karafka 2.1 as Karafka 1.4 is no longer maintained
-bundle add karafka --version ">= 2.1.0"
+# Make sure to install Karafka 2.2 as Karafka 1.4 is no longer maintained
+bundle add karafka --version ">= 2.2.0"
 ```
 
 3. Install Karafka (works for both Rails and standalone applications) by running:
