@@ -10,9 +10,12 @@
 
 Karafka provides a dedicated helper library for testing consumers and producers called [karafka-testing](https://github.com/karafka/karafka-testing).
 
-## Installation
+## Usage with RSpec
+
+### Installation
 
 Add this gem to your Gemfile in the `test` group:
+
 ```ruby
 group :test do
   gem 'karafka-testing'
@@ -29,8 +32,6 @@ RSpec.configure do |config|
   config.include Karafka::Testing::RSpec::Helpers
 end
 ```
-
-## Usage with RSpec
 
 Once included in your RSpec setup, this library will provide you with a special `#karafka` object that contains three methods that you can use within your specs:
 
@@ -219,4 +220,104 @@ end
 
 ## Usage with Minitest
 
-TBA
+### Installation
+
+Add this gem to your Gemfile in the `test` group:
+
+```ruby
+group :test do
+  gem 'karafka-testing'
+  gem 'rspec'
+end
+```
+
+And then:
+
+- require the helpers: `require 'karafka/testing/minitest/helpers'`
+- include the following helper in your tests:  `include Karafka::Testing::Minitest::Helpers`
+
+Once included in your Minitest setup, this library will provide you with a special `@karafka` object that contains three methods that you can use within your specs:
+
+- `#consumer_for` - creates a consumer instance for the desired topic. It **needs** to be set as the spec subject.
+- `#produce` - "sends" message to the consumer instance.
+- `#produced_messages` - contains all the messages "sent" to Kafka during spec execution.
+
+!!! note ""
+
+    Messages sent using the `#produce` method and directly from `Karafka.producer` won't be sent to Kafka. They will be buffered and accessible in a per-spec buffer if you want to test message production.
+
+!!! note ""
+
+    Messages that target the topic built using the `karafka#consumer_for` method will additionally be delivered to the consumer you want to test.
+
+### Testing Messages Consumption (Consumers)
+
+```ruby
+class InlineBatchConsumerTest < ActiveSupport::TestCase
+  include Karafka::Testing::Minitest::Helpers
+
+  def setup
+    # ..
+    nr1_value = rand
+    nr2_value = rand
+    sum = nr1_value + nr2_value
+
+    @consumer = @karafka.consumer_for('inline_batch_data')
+  end
+
+  it 'expects to log a proper message' do
+    # Sends first message to Karafka consumer
+    @karafka.produce({ 'number' => nr1_value }.to_json)
+
+    # Sends second message to Karafka consumer
+    @karafka.produce({ 'number' => nr2_value }.to_json, partition: 2)
+
+    expect(Karafka.logger).to receive(:info).with("Sum of 2 elements equals to: #{sum}")
+
+    consumer.consume
+  end
+end
+```
+
+If your consumers use `producer` to dispatch messages, you can check its operations as well:
+
+```ruby
+it 'expects to dispatch async message to messages topic with value bigger by 1' do
+  @karafka.produce({ 'number' => 1 }.to_json)
+  @consumer.consume
+
+  expect(@karafka.produced_messages.last.payload).to eq({ number: 2 }.to_json)
+end
+```
+
+### Testing Messages Production (Producer)
+
+When running Minitest, Karafka will not dispatch messages to Kafka using `Karafka.producer` but will buffer them internally.
+
+This means you can check your application flow, making sure your logic acts as expected:
+
+```ruby
+class UsersBuilderTest < ActiveSupport::TestCase
+  include Karafka::Testing::Minitest::Helpers
+
+  def setup
+    @user_details = { name: 'John Doe', email: 'john.doe@example.com' }
+    @created_user = UsersBuilder.new.create(@user_details)
+  end
+
+  test 'should produce messages' do
+      @karafka.producer.produce_sync(
+      topic: 'users_changes',
+      payload: { user_id: user.id, type: 'user.created' },
+      key: user.id.to_s
+      )
+    assert_equal 1, @karafka.produced_messages.size
+    assert_equal 'users_changes', @karafka.produced_messages.first[:topic]
+    assert_equal @created_user.id.to_s, @karafka.produced_messages.first[:key]
+  end
+end
+```
+
+!!! note ""
+
+    If you're seeking guidance on testing transactions with Minitest, it's recommended to consult the RSpec transactions testing documentation, as the testing methods are similar for both.
