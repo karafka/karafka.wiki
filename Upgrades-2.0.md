@@ -8,7 +8,7 @@
 ---
 
 
-## Welcome to Karafka 2.0!
+# Upgrading to Karafka 2.0
 
 Karafka 2.0 is a major rewrite that brings many new things to the table but removes specific concepts that could have been better when I created them.
 
