@@ -49,8 +49,9 @@
 * [Getting Started](WaterDrop-Getting-Started)
 * [Configuration](WaterDrop-Configuration)
 * [Usage](WaterDrop-Usage)
-* [Transactions](WaterDrop-Transactions)
+* [Error Handling](WaterDrop-Error-Handling)
 * [Monitoring and Logging](WaterDrop-Monitoring-and-Logging)
+* [Transactions](WaterDrop-Transactions)
 * [Testing](WaterDrop-Testing)
 * [Middleware](WaterDrop-Middleware)
 
@@ -64,7 +65,7 @@
     * [AWS + MSK (Fully Managed Apache Kafka)](Deployment#aws-msk-fully-managed-apache-kafka)
     * [Heroku](Deployment#heroku)
 * [Monitoring and Logging](Monitoring-and-Logging)
-* [Error handling and back off policy](Error-handling-and-back-off-policy)
+* [Error Handling and back off policy](Error-handling-and-back-off-policy)
 
 ## Advanced
 
@@ -109,7 +110,7 @@
 
 ### Features and enhancements
 
-* [Features list](Pro-Features-List)
+* [Features List](Pro-Features-List)
 * [Features Compatibility](Pro-Features-Compatibility)
 * [Virtual Partitions](Pro-Virtual-Partitions)
 * [Delayed Topics](Pro-Delayed-Topics)
@@ -122,6 +123,7 @@
 * [Iterator API](Pro-Iterator-API)
 * [Granular Backoffs](Pro-Granular-Backoffs)
 * [Cleaner API](Pro-Cleaner-API)
+* [Multiplexing](Pro-Multiplexing)
 * [Messages At Rest Encryption](Pro-Messages-At-Rest-Encryption)
 * [Enhanced Dead Letter Queue](Pro-Enhanced-Dead-Letter-Queue)
 * [Enhanced Active Job](Pro-Enhanced-Active-Job)
