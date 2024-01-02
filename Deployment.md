@@ -372,7 +372,7 @@ Karafka.producer.produce_async(
 )
 ```
 
-5. When using `Karafka::Admin` and `Karafka::Web` please make sure to create appropriate consumer groups as well:
+5. When using `Karafka::Admin` and `Karafka::Web` please make sure to create appropriate consumer groups as well. By default, both those settings are set to `karafka_admin`:
 
 ```ruby
 class KarafkaApp < Karafka::App
@@ -391,6 +391,12 @@ end
 ```
 
 ```bash
+# Since both are set to karafka_admin by default, if you did not change those values,
+# you can just run:
+heroku kafka:consumer-groups:create karafka_admin
+
+# If you did change them according to the above example, create all the groups needed:
+
 # Create the admin consumer group
 heroku kafka:consumer-groups:create karafka-admin-extra
 
