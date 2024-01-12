@@ -38,7 +38,7 @@ bundle exec karafka help [COMMAND]
 Karafka supports having multiple consumer groups within a single application. You can run multiple Karafka instances, specifying consumer groups that should be running per each process using the ```--include-consumer-groups``` server flag as follows:
 
 ```bash
-bundle exec karafka server --include-consumer-groups group_name1 group_name3
+bundle exec karafka server --include-consumer-groups group_name1,group_name3
 ```
 
 If you specify none, by default, all will run.
@@ -46,7 +46,7 @@ If you specify none, by default, all will run.
 You can also exclude certain consumer groups by using the `--exclude-consumer-groups` flag:
 
 ```bash
-bundle exec karafka server --exclude-consumer-groups group_name2
+bundle exec karafka server --exclude-consumer-groups group_name2,group_name3
 ```
 
 ### Limiting subscription groups used per process
@@ -54,7 +54,7 @@ bundle exec karafka server --exclude-consumer-groups group_name2
 Karafka supports having multiple subscription groups within a single application. You can run multiple Karafka instances, specifying subscription groups that should be running per each process using the ```--include-subscription-groups``` server flag as follows:
 
 ```bash
-bundle exec karafka server --include-subscription-groups group_name1 group_name3
+bundle exec karafka server --include-subscription-groups group_name1,group_name3
 ```
 
 If you specify none, by default, all will run.
@@ -62,7 +62,7 @@ If you specify none, by default, all will run.
 You can also exclude certain subscription groups by using the `--exclude-subscription-groups` flag:
 
 ```bash
-bundle exec karafka server --exclude-subscription-groups group_name2
+bundle exec karafka server --exclude-subscription-groups group_name2,group_name3
 ```
 
 !!! note "Handling Multiplexed Subscription Groups in CLI Commands"
@@ -74,7 +74,7 @@ bundle exec karafka server --exclude-subscription-groups group_name2
 Karafka supports having multiple topics within a single application. You can run multiple Karafka instances, specifying topics that should be running per each process using the ```--include-topics``` server flag as follows:
 
 ```bash
-bundle exec karafka server --include-topics topic_name1 topic_name3
+bundle exec karafka server --include-topics topic_name1,topic_name3
 ```
 
 If you specify none, by default, all will run.
@@ -82,7 +82,7 @@ If you specify none, by default, all will run.
 You can also exclude certain topics by using the `--exclude-topics` flag:
 
 ```bash
-bundle exec karafka server --exclude-topics topic_name2
+bundle exec karafka server --exclude-topics topic_name2,topic_name5
 ```
 
 ## Declarative Topics
