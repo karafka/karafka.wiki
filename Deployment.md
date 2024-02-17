@@ -596,7 +596,7 @@ To integrate the `SwarmLivenessListener` into your Karafka application, follow t
 ```ruby
 require 'karafka/instrumentation/vendors/kubernetes/swarm_liveness_listener'
 
-listener = Karafka::Instrumentation::Vendors::Kubernetes::SwarmLivenessListener.new(
+listener = ::Karafka::Instrumentation::Vendors::Kubernetes::SwarmLivenessListener.new(
   # Optional: Specify to bind to a specific interface
   hostname: '192.168.1.100',
   # TCP port for the HTTP server
