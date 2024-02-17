@@ -234,6 +234,50 @@ end
 
 This adjustment ensures that messages dispatched to the DLQ and the marking of their consumption are processed separately, providing you with the flexibility to align Karafka's behavior with your system's needs.
 
+## Advanced Error Tracking
+
+Karafka Pro maintains a log of the last 100 errors during message processing, retaining this error history until a successful processing. This feature allows developers to leverage historical error data to inform recovery strategies, ensuring a nuanced approach to handling errors based on past failures.
+
+The errors_tracker API in Karafka's ErrorsTracker class is designed to accumulate and manage a history of errors during the `#consume` method execution. It tracks up to the last 100 errors to prevent memory leaks from endless error loops.
+
+You can access the errors tracker from the consumer by invoking the `#errors_tracker` consumer method:
+
+```ruby
+def consume
+  if retrying?
+    skip_first = nil
+
+    # Use the last (most recent) error details for advanced error handling
+    case errors_tracker.last
+    when DbTimeoutError
+      skip_first = false
+    when FormatError
+      skip_first = true
+    else
+      skip_first = false
+    end
+
+    messages.each_with do |message, index|
+      if index.zero? && skip_first
+        mark_as_consumed(message)
+        next 
+      end
+
+      DbStorage.save!(message.payload)
+      mark_as_consumed(message)
+    end
+  else
+    messages.each do |message|
+      DbStorage.save!(message.payload)
+    end
+  end
+end
+```
+
+### Error Tracking with Virtual Partitions
+
+When using [Virtual Partitions](https://karafka.io/docs/Pro-Virtual-Partitions/), which operate in parallel within a single Kafka partition, Karafka aggregates errors across all virtual partitions. This aggregation means that errors from all virtual partitions are available during the recovery phase, providing a comprehensive view of the issues encountered. This capability is crucial for implementing effective recovery strategies, as it ensures that the error-handling logic can account for the diverse range of errors that may occur across parallel processing threads.
+
 ## Custom Context-Aware Recovery Strategies
 
 Karafka allows for implementing custom DLQ handling and recovery strategies, leveraging the flexibility to respond to errors based on specific conditions like the number of attempts or the nature of the errors encountered. This approach enables tailored error handling, improving the resilience and reliability of your application. Custom strategies can differentiate between errors, deciding to retry, skip, or dispatch messages to a DLQ based on predefined logic, such as retrying database-related errors indefinitely, skipping non-recoverable errors immediately, or applying a limited number of retries for recoverable errors.
