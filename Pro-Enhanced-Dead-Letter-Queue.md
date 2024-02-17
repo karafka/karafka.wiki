@@ -236,4 +236,84 @@ This adjustment ensures that messages dispatched to the DLQ and the marking of t
 
 ## Custom Context-Aware Recovery Strategies
 
-TBA
+Karafka allows for implementing custom DLQ handling and recovery strategies, leveraging the flexibility to respond to errors based on specific conditions like the number of attempts or the nature of the errors encountered. This approach enables tailored error handling, improving the resilience and reliability of your application. Custom strategies can differentiate between errors, deciding to retry, skip, or dispatch messages to a DLQ based on predefined logic, such as retrying database-related errors indefinitely, skipping non-recoverable errors immediately, or applying a limited number of retries for recoverable errors.
+
+This method offers significant benefits, including more efficient processing, reduced noise from non-recoverable errors, and enhanced opportunity for successful message recovery, leading to a more robust and error-tolerant system.
+
+For a practical implementation, consider a scenario where you define custom error classes for different error types and a strategy class that decides the action based on the last error and attempt number. This setup enables nuanced control over how your application responds to specific errors, optimizing your processing logic for efficiency and effectiveness.
+
+To integrate a custom DLQ strategy, define your strategy class with the necessary logic in the `#call` method. Then, in your Karafka routing configuration, assign your custom strategy under the `#dead_letter_queue` option for the relevant topic:
+
+```ruby
+class OrdersDlqStrategy
+  # @param errors_tracker [Karafka::Pro::Processing::Coordinators::ErrorsTracker] errors tracker
+  #   that collects errors that occurred during processing until another successful processing run
+  # @param attempt [Integer] attempt of processing of given messages
+  def call(errors_tracker, attempt)
+    #...
+  end
+end
+
+class KarafkaApp < Karafka::App
+  routes.draw do
+    topic :orders_states do
+      consumer OrdersStatesConsumer
+
+      dead_letter_queue(
+        topic: 'dead_messages',
+        # When defining strategy, `max_retries` is not needed
+        strategy: OrdersDlqStrategy.new
+      )
+    end
+  end
+end
+```
+
+After an error occurs and Karafka decides on what to do with the error, it will invoke the `#call` method from the strategy with the following arguments:
+
+<table>
+  <thead>
+    <tr>
+      <th>Argument</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>errors_tracker</code></td>
+      <td><code>Karafka::Pro::Processing::Coordinators::ErrorsTracker</code></td>
+      <td>Tracks the history of errors for the current messages until another successful run.</td>
+    </tr>
+    <tr>
+      <td><code>attempt</code></td>
+      <td>Integer</td>
+      <td>Indicates the current attempt of processing.</td>
+    </tr>
+  </tbody>
+</table>
+
+When implementing a custom DLQ strategy in Karafka, the `#call` method is expected to return specific symbols indicating the next action for a message: `:retry`, `:dispatch`, or `:skip`. Each symbol represents a distinct pathway for handling messages that have encountered processing issues, guiding the system on whether to attempt reprocessing, move the message to a dead-letter queue, or bypass further attempts.
+
+<table>
+  <thead>
+    <tr>
+      <th>Return Result</th>
+      <th>Explanation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>:retry</code></td>
+      <td>The processing should be retried. This is typically used when the error is considered transient and successful processing is possible in a subsequent attempt.</td>
+    </tr>
+    <tr>
+      <td><code>:dispatch</code></td>
+      <td>The message should be moved to the DLQ. This is used when the message cannot be processed successfully after several attempts or when specific error conditions are met.</td>
+    </tr>
+    <tr>
+      <td><code>:skip</code></td>
+      <td>The message should be skipped and not retried or dispatched to the DLQ. This is typically used for non-recoverable errors where retrying or dispatching is not appropriate.</td>
+    </tr>
+  </tbody>
+</table>
