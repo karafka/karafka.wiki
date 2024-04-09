@@ -36,7 +36,9 @@ We recommend manually reviewing any changes made to your Kafka topics outside Ka
 
 ## WaterDrop 2.7 Configuration Alignments
 
-Karafka `2.4` relies on WaterDrop `2.7`. Below you can find list breaking of changes in WaterDrop `2.7`.
+Karafka `2.4` relies on WaterDrop `2.7`. If you are using and upgrading only WaterDrop, you can find appropriate changelog [here](https://github.com/karafka/waterdrop/blob/master/CHANGELOG.md).
+
+Below you can find list breaking of changes in WaterDrop `2.7`.
 
 ### Time Settings Format Alignment
 
