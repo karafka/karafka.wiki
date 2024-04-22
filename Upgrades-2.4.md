@@ -271,7 +271,7 @@ class KarafkaApp < Karafka::App
     config.group_id = 'my-app_app'
   end
 
-  # Simple routing is a routing without `consumer_group` bloks
+  # Simple routing is a routing without `consumer_group` blocks
   routes.draw do
     topic :topic1 do
       consumer EventsConsumer
@@ -297,7 +297,7 @@ class KarafkaApp < Karafka::App
     config.group_id = 'my-app_app'
   end
 
-  # Simple routing is a routing without `consumer_group` bloks
+  # Simple routing is a routing without `consumer_group` blocks
   routes.draw do
     # implicit group topics are covered with the `group_id` update
     topic :topic1 do
