@@ -8,10 +8,6 @@
 ---
 
 
-!!! note "Not Yet Released"
-
-    This version of Karafka is currently being released as a beta.
-
 # Upgrading to Karafka 2.4
 
 !!! tip "Pro & Enterprise Upgrade Support"
