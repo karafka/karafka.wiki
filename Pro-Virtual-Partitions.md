@@ -55,6 +55,42 @@ The virtual `partitioner` requires to respond to a `#call` method, and it accept
 
 The return value of this partitioner needs to classify messages that should be grouped uniquely. We recommend using simple types like strings or integers.
 
+## Available Options
+
+Below is a list of arguments the `#virtual_partitions` topic method accepts.
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>max_partitions</code></td>
+      <td>Integer</td>
+      <td>Max number of virtual partitions that can come from the single distribution flow. When set to more than the Karafka threading, it will create more work than workers. When less, we can ensure we have spare resources to process other things in parallel.</td>
+    </tr>
+    <tr>
+      <td><code>partitioner</code></td>
+      <td><code>#call</code></td>
+      <td>Virtual Partitioner we want to use to distribute the work.</td>
+    </tr>
+    <tr>
+      <td><code>offset_metadata_strategy</code></td>
+      <td>Symbol</td>
+      <td>How we should match the metadata for the offset. <code>:exact</code> will match the offset matching metadata and <code>:current</code> will select the most recently reported metadata.</td>
+    </tr>
+    <tr>
+      <td><code>reducer</code></td>
+      <td><code>#call</code></td>
+      <td>Reducer for VPs key. It allows for a custom reducer to achieve enhanced parallelization when the default reducer is insufficient.</td>
+    </tr>
+  </tbody>
+</table>
+
 ## Messages Distribution
 
 Message distribution is based on the outcome of the `virtual_partitions` settings. Karafka will make sure to distribute work into jobs with a similar number of messages in them (as long as possible). It will also take into consideration the current `concurrency` setting and the `max_partitions` setting defined within the `virtual_partitions` method.
@@ -100,7 +136,7 @@ routes.draw do
 end
 ```
 
-!!! note ""
+!!! Tip "Lazy Deserialization Advisory"
 
     Keep in mind that Karafka provides [lazy deserialization](https://github.com/karafka/karafka/wiki/Deserialization#lazy-deserialization). If you decide to use payload data, deserialization will happen in the main thread before the processing. That is why, unless needed, it is not recommended.
 
@@ -184,7 +220,7 @@ routes.draw do
 end
 ```
 
-!!! note ""
+!!! Tip "Virtual Partitions Workload Distribution"
 
     Virtual Partitions `max_partitions` setting applies per topic partition. In the case of processing multiple partitions, there may be a case where all the work happens on behalf of Virtual Partitions.
 
@@ -211,7 +247,7 @@ routes.draw do
 end
 ```
 
-!!! note ""
+!!! note "Virtual Partitions Lifespan"
 
     Please remember that Virtual Partitions are long-lived and will stay in the memory for as long as the Karafka process owns the given partition.
 
@@ -267,7 +303,7 @@ For a single partition-based Virtual Partitions group, offset management and ret
 
 If processing in all virtual partitions ends up successfully, Karafka will mark the last message from the underlying partition as consumed.
 
-!!! note ""
+!!! Info "Impact of Pausing on Message Count"
 
     Since pausing happens in Kafka, the re-fetched data may contain more or fewer messages. This means that after retry, the number of messages and their partition distribution may differ. Despite that, all ordering warranties will be maintained.
 
@@ -409,6 +445,66 @@ By decoupling thread assignment from consumer instances and ensuring dedicated, 
   <small>*This example illustrates the flow of message distribution through virtualization and scheduling until the worker threads jobs pickup for processing.
   </small>
 </p>
+
+## Reducer Replacement
+
+In Karafka, the default reducer for Virtual Partitions is a method designed to distribute messages across virtual partitions. It does this by using a simple mathematical operation on the sum of the stringified version of the virtual key. While this method is generally effective, it may not be fully optimal under certain configurations. For example, it could consistently use only 60% or less of the available threads, leading to inefficiencies and underutilization of resources.
+
+Karafka allows you to replace the default reducer with a custom one to address this. This can be particularly useful when implementing a more sophisticated partitioning strategy to enhance parallelization and balance the load more effectively. By customizing the reducer, you can ensure that all available threads are optimally utilized, leading to better performance and throughput for your application.
+
+### Implementing a Custom Reducer
+
+A custom reducer must respond to the `#call` method, accepting a virtual key and returning an integer representing the assigned virtual partition. Below is an example of how to implement and configure a custom reducer:
+
+```ruby
+# Custom reducer that uses a different strategy for distributing messages
+class CustomReducer
+  def call(virtual_key)
+    concurrency = Karafka::App.config.concurrency
+
+    # Implement your custom logic here
+    # For example, you could use a hash function or any other distribution logic
+    Digest::MD5.hexdigest(virtual_key.to_s).to_i(16) % concurrency
+  end
+end
+
+# Configure the custom reducer in your Karafka application
+class KarafkaApp < Karafka::App
+  setup do |config|
+    config.concurrency = 10
+  end
+
+  routes.draw do
+    topic :orders_states do
+      consumer OrdersStatesConsumer
+
+      # Use the custom reducer for virtual partitions
+      virtual_partitions(
+        partitioner: ->(message) { message.headers['order_id'] },
+        reducer: CustomReducer.new
+      )
+    end
+  end
+end
+```
+
+This class defines a custom reducer with a `#call` method. The method uses an MD5 hash function to compute an integer based on the virtual key, ensuring a more distributed and potentially collision-resistant assignment of messages to virtual partitions.
+
+### Benefits of Using a Custom Reducer
+
+- **Enhanced Distribution**: Custom reducers allow for more complex and nuanced distribution strategies, which can better balance the load and reduce hotspots.
+
+- **Adaptability**: Different applications have different needs. A custom reducer can be tailored to specific requirements, whether that's handling unique data distributions, optimizing for specific performance characteristics, or integrating with other systems.
+
+- **Scalability**: By refining how messages are distributed across virtual partitions, custom reducers can help ensure that processing scales efficiently as the volume of messages increases.
+
+### When to Use a Custom Reducer
+
+- **Complex Workflows**: If your application has complex workflows that require fine-tuned distribution of messages.
+
+- **Performance Optimization**: When you need to optimize the performance and efficiency of message processing.
+
+- **Specialized Requirements**: If your data and processing requirements are unique and cannot be effectively managed by the default reducer.
 
 ## Monitoring
 
