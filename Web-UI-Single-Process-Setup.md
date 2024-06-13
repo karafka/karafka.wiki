@@ -10,7 +10,7 @@
 
 # Single Process Setup
 
-!!! info ""
+!!! Info "Single Process Setup Limitation"
 
     If you're embedding the Karafka Web UI directly into your Rails routes or Rackup, the Single Process Setup is not advisable. This approach is suited only for deploying the Web UI as a standalone dedicated process.
 
@@ -78,3 +78,11 @@ end
 By taking these steps, you effectively configure the system for an optimal Single Process Setup experience.
 
 After you start your Puma process, it will consume the necessary Karafka Web UI topics to process and materialize the state data.
+
+!!! Warning "Worker Mode Required"
+
+    In order for the single process setup to work in Puma, Puma needs to be started in worker mode and not in single mode.
+
+    When Puma runs without a worker mode, the `#on_worker_boot` and `#on_worker_shutdown` blocks are not invoked.
+
+    You can run Puma in a worker mode by setting the `#workers` value or using the `-w WORKER_COUNT` command line argument.
