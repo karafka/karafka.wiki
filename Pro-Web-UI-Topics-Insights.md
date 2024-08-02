@@ -62,6 +62,10 @@ Moreover, the Distribution tab features a graph that visually represents the dis
 - **Scalability Planning**: Identifying hot partitions allows for proactive scalability efforts, ensuring that the system can handle increases in load without performance degradation.
 - **Troubleshooting and Maintenance**: Uneven distribution can be a symptom of broader issues, such as configuration errors or network problems. Early detection enables quicker resolution.
 
+## Offsets
+
+TBA
+
 ## Summary
 
 In summary, the Distribution Insights feature of the Karafka Pro Web UI is a powerful tool that empowers users with the necessary insights to manage, optimize, and troubleshoot Kafka topics effectively. By providing detailed configurations, replication status, and distribution analytics, it enables administrators to maintain a robust and efficient Kafka environment, thereby enhancing performance, scalability, and troubleshooting capabilities.
