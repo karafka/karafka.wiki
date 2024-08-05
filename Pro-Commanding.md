@@ -8,6 +8,16 @@
 ---
 
 
+> [!IMPORTANT]
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
+>
+> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+>
+> Please use [https://karafka.io/docs](https://karafka.io/docs).
+
+---
+
+
 Karafka Pro offers powerful capabilities for directly managing consumer processes. These management features, accessible via the Web UI, allow administrators to interact with the consumer processes in real time to maintain optimal performance and address issues swiftly. Commanding includes probing consumers for detailed state information, quieting consumers to reduce activity, and stopping them when necessary.
 
 ## Configuration
