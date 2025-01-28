@@ -47,6 +47,7 @@ Karafka Pro is an enhanced version of the Karafka framework, adding more functio
 31. [Are there any feature related differences in between Karafka Pro and Enterprise?](#are-there-any-feature-related-differences-in-between-karafka-pro-and-enterprise)
 32. [What is the response and resolution time for priority support with Karafka?](#what-is-the-response-and-resolution-time-for-priority-support-with-karafka)
 33. [Where can I find a list of OSS components that the Karafka ecosystem uses?](#where-can-i-find-a-list-of-oss-components-that-the-karafka-ecosystem-uses)
+34. [Can I use one Karafka license across multiple companies within a corporate group?](#can-i-use-one-karafka-license-across-multiple-companies-within-a-corporate-group)
 100. [Ethics, Privacy, and Information Usage](#ethics-privacy-and-information-usage)
 101. [Contact Info](#contact-info)
 
@@ -92,7 +93,7 @@ Follow the instructions on our [website](https://karafka.io/#become-pro).
 
 This is a common requirement for "on-site installs" or "appliances" sold to large corporations.
 
-The standard license is only appropriate for SaaS usage as it does **not** allow distribution. Karafka Pro has an Appliance license option which does allow you to distribute it. The Appliance license is $5,995/yr. It allows you to distribute the Pro gem as part of your application and each of your customers to run Karafka Pro as part of your application only. Email contact@karafka.io to purchase.
+The standard license is only appropriate for SaaS usage as it does **not** allow distribution. Karafka Pro has an Appliance license option which does allow you to distribute it. The Appliance license is $12,995/yr. It allows you to distribute the Pro gem as part of your application and each of your customers to run Karafka Pro as part of your application only. Email contact@karafka.io to purchase.
 
 ## Can you transfer a license?
 
@@ -263,6 +264,16 @@ Please note that our software is provided "as is." We recommend utilizing the tr
 ## Where can I find a list of OSS components that the Karafka ecosystem uses?
 
 Karafka maintains a [documentation page](https://karafka.io/docs/SBOM/) with its runtime Software Bill of Materials (SBOM). This page lists Open Source Software (OSS) components utilized within the Karafka ecosystem.
+
+## Can I use one Karafka license across multiple companies within a corporate group?
+
+Both Pro and Enterprise licenses ares limited to a single legal entity that purchased it. Using the license across multiple companies, even if they are part of your group or owned by your organization, requires either:
+
+1. Each company purchasing its own license, or
+2. Upgrading to an Appliance license ($12,995/yr), or
+3. Requesting a custom group companies amendment that explicitly permits usage across affiliated companies with defined ownership threshold.
+
+Contact us to discuss group licensing options.
 
 ## Ethics, Privacy, and Information Usage
 
