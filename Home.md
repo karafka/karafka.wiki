@@ -132,6 +132,7 @@
 * [Transactions](Pro-Transactions)
 * [Offset Metadata Storage](Pro-Offset-Metadata-Storage)
 * [Virtual Partitions](Pro-Virtual-Partitions)
+* [Parallel Segments](Pro-Parallel-Segments)
 * [Delayed Topics](Pro-Delayed-Topics)
 * [Long-Running Jobs](Pro-Long-Running-Jobs)
 * [Non-Blocking Jobs](Pro-Non-Blocking-Jobs)
@@ -189,6 +190,7 @@
 
 It is recommended to do one major upgrade at a time.
 
+* [Upgrading to 2.5](Upgrades-2.5)
 * [Upgrading to 2.4](Upgrades-2.4)
 * [Upgrading to 2.3](Upgrades-2.3)
 * [Upgrading to 2.2](Upgrades-2.2)
