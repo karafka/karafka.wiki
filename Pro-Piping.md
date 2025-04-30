@@ -1,3 +1,13 @@
+> [!IMPORTANT]
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
+>
+> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+>
+> Please use [https://karafka.io/docs](https://karafka.io/docs).
+
+---
+
+
 In complex systems where applications act as part of a larger data-processing ecosystem, efficiently passing data between processes is crucial. Karafka Pro includes a robust feature for message piping, allowing applications to forward processing results seamlessly to subsequent stages or other applications. This document explores the concept, use cases, and benefits of using message piping in Karafka Pro.
 
 ## What is Message Piping?

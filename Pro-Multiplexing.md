@@ -1,3 +1,13 @@
+> [!IMPORTANT]
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
+>
+> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+>
+> Please use [https://karafka.io/docs](https://karafka.io/docs).
+
+---
+
+
 Karafka Multiplexing is designed to boost the efficiency and performance of message processing in Kafka. Allowing a single process to establish multiple independent connections to the same Kafka topic significantly enhances parallel processing and throughput.
 
 Multiplexing in Karafka enables more effective data handling and improves performance by dividing the workload across several connections. This approach ensures quicker data processing, better resource utilization, and increased fault tolerance, making your Kafka-based systems more robust and responsive.

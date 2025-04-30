@@ -1,3 +1,13 @@
+> [!IMPORTANT]
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
+>
+> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+>
+> Please use [https://karafka.io/docs](https://karafka.io/docs).
+
+---
+
+
 # Admin ACLs (Access Control Lists) API 
 
 Apache Kafka ACLs (Access Control Lists) provide a robust mechanism to control permissions and access rights for Kafka resources. They are crucial for ensuring data security, managing consumer and producer interactions, and maintaining overall cluster integrity. Karafka extends these capabilities with a simplified, Ruby-friendly API.

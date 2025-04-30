@@ -1,3 +1,13 @@
+> [!IMPORTANT]
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
+>
+> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+>
+> Please use [https://karafka.io/docs](https://karafka.io/docs).
+
+---
+
+
 The Karafka Assignments Tracker is a feature designed to keep track of the active assignments within a Karafka process. It serves as a tool for understanding the current assignments of topics partitions from a Kafka cluster. This tracker is handy in environments with dynamic partition reassignments, such as those involving multiple consumer groups or subscription groups.
 
 ## Usage

@@ -1,3 +1,13 @@
+> [!IMPORTANT]
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
+>
+> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+>
+> Please use [https://karafka.io/docs](https://karafka.io/docs).
+
+---
+
+
 Granular Backoffs is a feature in Karafka that provides a heightened level of control over the error handling backoffs. It offers per-topic customization of pause, backoff, and retry time settings. This functionality allows for more personalized management of how your application backs off after errors, as you can define specific conditions for each topic.
 
 When a consumer faces an issue while processing a message from a topic (e.g., a temporary network outage, an intermittently unavailable resource, or a processing error), it pauses for a specified duration before trying to process the message again - a behavior known as "backoff".

@@ -1,3 +1,13 @@
+> [!IMPORTANT]
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
+>
+> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+>
+> Please use [https://karafka.io/docs](https://karafka.io/docs).
+
+---
+
+
 # Web UI Operational Cost Breakdown
 
 Running the Web UI of Karafka involves costs for data transfer and storage. Below is an estimate to help you understand and plan for these expenses and see the impact of using the Web UI.
