@@ -1,13 +1,3 @@
-> [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
->
-> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
->
-> Please use [https://karafka.io/docs](https://karafka.io/docs).
-
----
-
-
 # WaterDrop Custom Partitioners
 
 In Apache Kafka, a partitioner determines how records are placed among the partitions of a topic. While WaterDrop provides default partitioning strategies, there are scenarios where a custom partitioner is advantageous for achieving more control and efficiency in how messages are distributed across the partitions.

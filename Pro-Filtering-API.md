@@ -1,13 +1,3 @@
-> [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
->
-> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
->
-> Please use [https://karafka.io/docs](https://karafka.io/docs).
-
----
-
-
 The Filtering API allows users to filter messages based on specific criteria, reducing the amount of data that needs to be processed downstream. It also provides advanced ways of altering the consumption flow by allowing for explicit pausing and seeking before the actual processing happens.
 
 With the Karafka Pro Filtering API, users can set up rules to filter messages based on the message content, key, headers, other metadata, or even external information. For example, users can filter messages based on a specific value in the message body or based on the message header.

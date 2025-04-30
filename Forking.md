@@ -1,13 +1,3 @@
-> [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
->
-> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
->
-> Please use [https://karafka.io/docs](https://karafka.io/docs).
-
----
-
-
 Karafka under the hood relies on `librdkafka` to manage Kafka connections. It is crucial to understand that `librdkafka` is **not** fork-safe, which means special care must be taken when managing Ruby processes interacting with Kafka. This document provides guidelines for handling forking in Karafka, especially under macOS and in environments using Rails' Spring loader.
 
 !!! Tip "Ecosystem-Wide Recommendations"

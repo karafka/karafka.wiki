@@ -1,13 +1,3 @@
-> [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
->
-> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
->
-> Please use [https://karafka.io/docs](https://karafka.io/docs).
-
----
-
-
 The Direct Assignments feature allows precise control over Kafka topic and partition consumption. This feature bypasses the standard consumer group partition assignment mechanism, allowing you to manually specify which partitions and topics each consumer should process. This can be particularly useful for building complex data pipelines and applications that require explicit partition handling.
 
 Direct Assignments enable scenarios where automatic partition assignments could be suboptimal or inappropriate. With direct assignments, you can explicitly define partition ownership, ensuring that specific consumers only process data from specified partitions.

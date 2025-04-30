@@ -1,13 +1,3 @@
-> [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs) documentation.
->
-> We highly recommend using our website [docs](https://karafka.io/docs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
->
-> Please use [https://karafka.io/docs](https://karafka.io/docs).
-
----
-
-
 This document covers the concepts of idempotence and acknowledgments in the context of using WaterDrop.
 
 It explores the roles of idempotence, acknowledgments, and relevant configurations like `replication_factor` and `min.insync.replicas`. These mechanisms work together to ensure data consistency, fault tolerance, and durability in distributed messaging systems like Kafka.
