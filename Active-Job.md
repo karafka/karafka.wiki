@@ -1,9 +1,9 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Active-Job.) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Active-Job) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Active-Job.) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Active-Job) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
-> Please use [https://karafka.io/docs/Active-Job.](https://karafka.io/docs/Active-Job.).
+> Please use [https://karafka.io/docs/Active-Job](https://karafka.io/docs/Active-Job).
 
 ---
 
