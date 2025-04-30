@@ -1,9 +1,9 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Web-UI-Configuration.md) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Web-UI-Configuration.) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Web-UI-Configuration.md) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Web-UI-Configuration.) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
-> Please use [https://karafka.io/docs/Web-UI-Configuration.md](https://karafka.io/docs/Web-UI-Configuration.md).
+> Please use [https://karafka.io/docs/Web-UI-Configuration.](https://karafka.io/docs/Web-UI-Configuration.).
 
 ---
 

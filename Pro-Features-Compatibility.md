@@ -1,9 +1,9 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Features-Compatibility.md) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Features-Compatibility.) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Features-Compatibility.md) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Features-Compatibility.) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
-> Please use [https://karafka.io/docs/Pro-Features-Compatibility.md](https://karafka.io/docs/Pro-Features-Compatibility.md).
+> Please use [https://karafka.io/docs/Pro-Features-Compatibility.](https://karafka.io/docs/Pro-Features-Compatibility.).
 
 ---
 

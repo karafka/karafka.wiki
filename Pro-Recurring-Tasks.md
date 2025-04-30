@@ -1,9 +1,9 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Recurring-Tasks.md) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Recurring-Tasks.) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Recurring-Tasks.md) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Recurring-Tasks.) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
-> Please use [https://karafka.io/docs/Pro-Recurring-Tasks.md](https://karafka.io/docs/Pro-Recurring-Tasks.md).
+> Please use [https://karafka.io/docs/Pro-Recurring-Tasks.](https://karafka.io/docs/Pro-Recurring-Tasks.).
 
 ---
 

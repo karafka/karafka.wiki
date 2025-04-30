@@ -1,9 +1,9 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Enhanced-Inline-Insights.md) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Enhanced-Inline-Insights.) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Enhanced-Inline-Insights.md) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Enhanced-Inline-Insights.) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
-> Please use [https://karafka.io/docs/Pro-Enhanced-Inline-Insights.md](https://karafka.io/docs/Pro-Enhanced-Inline-Insights.md).
+> Please use [https://karafka.io/docs/Pro-Enhanced-Inline-Insights.](https://karafka.io/docs/Pro-Enhanced-Inline-Insights.).
 
 ---
 

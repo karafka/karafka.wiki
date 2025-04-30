@@ -1,9 +1,9 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Web-UI-Explorer.md) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Web-UI-Explorer.) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Web-UI-Explorer.md) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Web-UI-Explorer.) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
-> Please use [https://karafka.io/docs/Pro-Web-UI-Explorer.md](https://karafka.io/docs/Pro-Web-UI-Explorer.md).
+> Please use [https://karafka.io/docs/Pro-Web-UI-Explorer.](https://karafka.io/docs/Pro-Web-UI-Explorer.).
 
 ---
 

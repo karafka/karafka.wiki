@@ -1,9 +1,9 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Web-UI-Multi-App.md) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Web-UI-Multi-App.) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Web-UI-Multi-App.md) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Web-UI-Multi-App.) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
-> Please use [https://karafka.io/docs/Web-UI-Multi-App.md](https://karafka.io/docs/Web-UI-Multi-App.md).
+> Please use [https://karafka.io/docs/Web-UI-Multi-App.](https://karafka.io/docs/Web-UI-Multi-App.).
 
 ---
 
