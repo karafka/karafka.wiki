@@ -10,20 +10,21 @@
 
 # Consumers Control
 
-Karafka Pro offers powerful capabilities for controlling and managing consumers at both process and partition levels. These management features, accessible via the Web UI, allow administrators to interact with consumer processes in real time to maintain optimal performance and address issues swiftly.
+Karafka offers capabilities for controlling and managing consumers at both process and partition levels. These management features, accessible via the Web UI, allow administrators to interact with consumer processes in real-time to maintain optimal performance and address issues.
 
 ## Process-Level Control
 
 Process-level commanding includes tracing consumers for detailed state information, quieting consumers to reduce activity, and stopping them when necessary.
 
 !!! Hint "Quiet and Stop Commands Limitation"
-    Quiet and Stop commands do not function with Karafka processes operating in embedded or swarm mode. This limitation arises because, in these modes, the Karafka process itself is not directly responsible for its state management.
+
+    Quiet and Stop commands do not function with Karafka processes operating in [Embedded](https://karafka.io/docs/Embedding/) or [Swarm](https://karafka.io/docs/Swarm-Multi-Process/) mode. This limitation arises because, in these modes, the Karafka process itself is not directly responsible for its state management.
 
 ### Configuration
 
 Commanding is **turned on by default**. During each consumer process startup, it initiates a special "invisible" connection to Kafka. This connection is used exclusively for administrative commands that can be executed from the Web UI, such as stopping, quieting, and tracing consumers for backtraces.
 
-To disable this feature, you can set the `config.commanding.active` configuration option to `false`. Disabling commanding removes the extra Kafka connection dedicated to these administrative tasks. Consequently, it also disables the ability to execute these commands from the Web UI.
+To turn off this feature, you can set the `config.commanding.active` configuration option to `false`. Disabling commanding removes the extra Kafka connection dedicated to these administrative tasks. Consequently, it also disables the ability to execute these commands from the Web UI.
 
 ```ruby
 # Completely disable commanding from Web UI
@@ -37,18 +38,19 @@ end
 Karafka::Web.enable!
 ```
 
-Opting out of commanding is recommended for environments where direct consumer manipulation via the Web UI is either not needed or could pose a risk to the stability or security of Kafka operations. This configuration adjustment is particularly relevant in tightly controlled environments where changes to consumer behavior should be managed through more rigorous operational workflows.
+Opting out of commanding is recommended for environments where direct consumer manipulation via the Web UI is either unnecessary or could pose a risk to the stability or security of Kafka operations. This configuration adjustment is particularly relevant in tightly controlled environments where changes to consumer behavior should be managed through more rigorous operational workflows.
 
 ### Controls and Commands
 
-The commanding functionality within the Karafka Pro Web UI is organized into two distinct tabs: "Controls" and "Commands." These tabs provide a centralized interface for managing consumer processes, making it easier for administrators to perform and track administrative actions directly from the Web UI.
+The commanding functionality within the Web UI is organized into two distinct tabs: "Controls" and "Commands." These tabs provide a centralized interface for managing consumer processes, making it easier for administrators to perform and track administrative actions directly from the Web UI.
 
 !!! Info ""
+
     Commands issued through the Web UI are retained in Kafka for a default period of 7 days. After this duration, these commands are automatically removed from the system. This automatic cleanup helps manage the storage and maintain efficiency within Kafka without manual intervention.
 
 #### Controls Tab
 
-The "Controls" tab is primarily focused on direct consumer process management. It presents a comprehensive list of all consumer processes currently active within the system. Each listed process is accompanied by detailed information, including its current state, performance metrics, and any other relevant operational data that can help assess the process's health and activity.
+The "Controls" tab is primarily focused on direct consumer process management. It presents a list of all consumer processes currently active within the system. Each listed process is accompanied by detailed information, including its current state, performance metrics, and any other relevant operational data that can help assess the process's health and activity.
 
 Alongside these details, the "Controls" tab also provides actionable commands that can be issued for each consumer process. These commands include options such as:
 
@@ -75,7 +77,7 @@ The functionality of the "Commands" tab is crucial for several reasons:
 Each command in the Commands tab progresses through multiple states in its lifecycle:
 
 1. **Request**: Initial command issued by the Web UI
-2. **Acceptance**: Confirmation that the consumer process has received the command
+2. **Acceptance**: Confirmation that the consumer process has received the command, but it is one that may not be immediately executed
 3. **Result**: Final outcome of the command execution
 
 <p align="center">
@@ -136,7 +138,7 @@ The stopping command is used to halt a consumer process entirely. This command s
 
 ## Partition-Level Processing Control
 
-In addition to process-level control, Karafka Pro Web UI offers granular control over individual partition processing. These features allow you to pause/resume processing and adjust offset positions for specific partitions without affecting the entire consumer process.
+In addition to process-level control, Karafka offers granular control over individual partition processing. These features allow you to pause/resume processing and adjust offset positions for specific partitions without affecting the entire consumer process or need for any code changes.
 
 ### Access Points
 
@@ -146,7 +148,7 @@ Partition-level controls are accessible from two main locations:
 2. **Consumer Subscriptions**: Navigating to a specific consumer process shows its subscriptions with partition management options
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/karafka/misc/master/printscreens/web-ui/partition_controls_overview.png" alt="Karafka Web UI partition controls in Health overview" />
+  <img src="https://raw.githubusercontent.com/karafka/misc/master/printscreens/web-ui/pro-health.png" alt="Karafka Web UI partition controls in Health overview" />
 </p>
 
 ### Pause and Resume Partitions
@@ -161,16 +163,20 @@ To pause a partition:
 2. Locate the partition you want to pause
 3. Click the **Pause** button (pause icon)
 4. Enter pause configuration:
+
    - **Pause Duration**: Enter time in seconds (0 for indefinite pause)
    - **Safety Check**: Option to prevent override of existing pauses
+
 5. Click **Set or Update Pause**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/karafka/misc/master/printscreens/web-ui/partition_pause.png" alt="Karafka Web UI partition pause dialog" />
+  <img src="https://raw.githubusercontent.com/karafka/misc/master/printscreens/web-ui/pro-topics-management-pause.png" alt="Karafka Web UI partition pause dialog" />
 </p>
 
 !!! warning "Running Consumer Process Operation"
+
     Pause operations apply to actively running consumers. The operation:
+
     - Takes effect during the next poll operation (after current message processing completes)
     - May affect message processing
     - Cannot be undone
@@ -185,13 +191,15 @@ To resume a paused partition:
 
 1. Navigate to **Health → Overview** or to a specific consumer's subscriptions
 2. Locate the paused partition (indicated by "paused" status)
-3. Click the **Pause** button (pause icon)
+3. Click the **Resume** button (play icon)
 4. In the Resume dialog, optionally select:
+
    - **Reset Counter**: Reset the processing attempts counter when resuming
+
 5. Click **Resume Processing**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/karafka/misc/master/printscreens/web-ui/partition_resume.png" alt="Karafka Web UI partition resume dialog" />
+  <img src="https://raw.githubusercontent.com/karafka/misc/master/printscreens/web-ui/pro-topics-management-resume.png" alt="Karafka Web UI partition resume dialog" />
 </p>
 
 Resuming a partition restores normal message processing operations. The resumption takes effect after the current processing cycle completes and before the next polling operation.
@@ -208,17 +216,21 @@ To adjust a partition offset:
 2. Locate the partition to modify
 3. Click the **Edit Offset** button (pencil icon)
 4. Configure offset adjustment:
+
    - **New Offset**: Enter the desired offset position (limited by the partition's low and high watermarks)
    - **Prevent Overtaking**: Option to only adjust if consumer hasn't moved beyond requested offset
    - **Resume Immediately**: If partition is paused, resume processing immediately
+
 5. Click **Adjust Offset**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/karafka/misc/master/printscreens/web-ui/partition_offset_edit.png" alt="Karafka Web UI offset editing interface" />
+  <img src="https://raw.githubusercontent.com/karafka/misc/master/printscreens/web-ui/pro-topics-management-move.png" alt="Karafka Web UI offset editing interface" />
 </p>
 
 !!! warning "Running Consumer Process Operation"
+
     Offset adjustments apply to actively running consumers. The operation:
+
     - Takes effect during the next poll operation (after current message processing completes)
     - May affect message processing
     - Cannot be undone
