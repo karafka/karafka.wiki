@@ -89,7 +89,7 @@ These changes simplify deployments, especially in containerized environments whe
 
 ## Cache System Rename
 
-f you're using custom cache configurations with the Web UI, be aware that `Karafka::Web::Ui::Lib::TtlCache` has been renamed to `Karafka::Web::Ui::Lib::Cache`. If you've customized the cache settings in your configuration, you'll need to update the reference:
+If you're using custom cache configurations with the Web UI, be aware that `Karafka::Web::Ui::Lib::TtlCache` has been renamed to `Karafka::Web::Ui::Lib::Cache`. If you've customized the cache settings in your configuration, you'll need to update the reference:
 
 **Before**
 
