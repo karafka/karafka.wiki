@@ -106,6 +106,7 @@
 * [Resources Management](Resources-Management)
 * [Latency and Throughput](Latency-and-Throughput)
 * [Broker Failures and Fault Tolerance](Broker-Failures-and-Fault-Tolerance)
+* [Topic Auto Creation](Topic-Auto-Creation)
 * [Articles and other references](Articles-and-other-references)
 * [Versions Lifecycle and EOL](Versions-Lifecycle-and-EOL)
 * [Problems and Troubleshooting](Problems-and-Troubleshooting)
@@ -224,3 +225,4 @@ It is recommended to do one major upgrade at a time.
 * [Precompilation](Development-Precompilation)
 * [Native Extensions](Development-Native-Extensions)
 * [Naming Conventions](Development-Naming-Conventions)
+* [LLM Documentation Guidelines](Development-LLM-Documentation-Guidelines)
