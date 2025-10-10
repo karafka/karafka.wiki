@@ -8,6 +8,16 @@
 ---
 
 
+> [!IMPORTANT]
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Error-handling-and-back-off-policy) documentation.
+>
+> We highly recommend using our website [docs](https://karafka.io/docs/Error-handling-and-back-off-policy) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+>
+> Please use [https://karafka.io/docs/Error-handling-and-back-off-policy](https://karafka.io/docs/Error-handling-and-back-off-policy).
+
+---
+
+
 Karafka's behavior upon errors is pretty predictable. There are three stages in which the Karafka server can be:
 
 - Initialization
