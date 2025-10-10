@@ -68,7 +68,7 @@
 
 ## Operations
 
-- [Development vs Production](Development-vs-Production)
+- [Development vs Production](Operations-Development-vs-Production)
 - [Deployment](Operations-Deployment)
     - [systemd (+ Capistrano)](Operations-Deployment#systemd-capistrano)
     - [Docker](Operations-Deployment#docker)

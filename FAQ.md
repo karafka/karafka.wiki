@@ -1842,7 +1842,7 @@ It indicates that you're attempting an online/rolling migration between two diff
 
 In Kafka, all consumers within a consumer group must utilize the same partition assignment strategy. Changing this strategy requires a careful offline migration process to prevent inconsistencies and errors like the one you've encountered.
 
-You can read more about this process [here](Development-vs-Production#avoid-rolling-upgrades-for-partitionassignmentstrategy-changes).
+You can read more about this process [here](Operations-Development-vs-Production#avoid-rolling-upgrades-for-partitionassignmentstrategy-changes).
 
 ## Is it recommended to add the `waterdrop` gem to the Gemfile, or just `karafka` and `karafka-testing`?
 
@@ -2111,7 +2111,7 @@ Checking the `event[:type]` and recognizing the role of the `event[:caller]` wil
 
 This issue is likely due to the `offsets.retention.minutes` setting in Kafka. Kafka deletes the saved offsets if a consumer is stopped for longer than this set retention period (like your 2-week downtime). Without these offsets, the consumer restarts from the beginning. However, the offsets are still available for shorter downtimes (like your 15-minute test), allowing the consumer to resume from where it left off.
 
-You can read more about this behavior [here](Development-vs-Production#configure-your-brokers-offsetsretentionminutes-policy).
+You can read more about this behavior [here](Operations-Development-vs-Production#configure-your-brokers-offsetsretentionminutes-policy).
 
 ## Why am I experiencing a load error when using Karafka with Ruby 2.7, and how can I fix it?
 
