@@ -322,7 +322,7 @@ This behavior may impact you in the following ways:
 
 - **A Balancing Act**: Setting the correct value for `transaction.timeout.ms` requires a balance. If it's too short, legitimate transactions requiring more time might get prematurely aborted, leading to increased retries and system overhead. If it's too long, it might delay the detection and resolution of genuine issues.
 
-!!! Warning "Potential Exceedance of `max_wait_timeout` in WaterDrop Transactions"
+!!! warning "Potential Exceedance of `max_wait_timeout` in WaterDrop Transactions"
 
     When working with transactions in WaterDrop, especially in clusters experiencing connectivity issues or unavailability, be aware that the `max_wait_timeout` parameter may be exceeded. This behavior is due to the internal retry policies within WaterDrop, which are critical for maintaining system stability. Although this might result in longer wait times, it is an expected and necessary mechanism to ensure reliable message delivery and consistency across transactions. Therefore, this will not be addressed or altered in future updates.
 
@@ -429,11 +429,12 @@ In  WaterDrop, transaction-related events are monitored, emitting notifications 
 
 Listeners can subscribe to these events, which integrate seamlessly with Karafka and WaterDrop's monitoring and logging systems. This feature ensures that every crucial phase of transaction processing is observable, aiding in debugging, performance monitoring, and system reliability.
 
-!!! Warning "Event Subscription with Multiple Producers"
+!!! warning "Event Subscription with Multiple Producers"
 
-    In setups using a connection pool or multiple dedicated producers, remember to subscribe your event listeners to each producer instance. Each producer operates independently, so subscriptions are not automatically shared across instances. Failure to subscribe to each can result in missing critical transaction-related events.
+    In setups using WaterDrop's built-in [connection pool](WaterDrop-Connection-Pool) or multiple dedicated producers, remember to subscribe your event listeners to each producer instance. Each producer operates independently, so subscriptions are not automatically shared across instances. WaterDrop provides global instrumentation events that allow you to subscribe to all producers automatically. This eliminates the need to manually subscribe to each producer instance. Failure to subscribe to each individual producer (when not using global events) can result in missing critical transaction-related events.
 
 ```ruby
+# Option 1: Subscribe to individual producer instances (traditional approach)
 producer = WaterDrop::Producer.new
 
 producer.setup do |config|
@@ -450,6 +451,19 @@ end
 
 producer.monitor.subscribe('transaction.aborted') do |_event|
   puts "Wow, transaction just got aborted!"
+end
+
+# Option 2: Use global instrumentation to automatically capture events from all producers
+WaterDrop.monitor.subscribe('transaction.started') do |_event|
+  puts "Global: Transaction started on any producer"
+end
+
+WaterDrop.monitor.subscribe('transaction.committed') do |_event|
+  puts "Global: Transaction committed on any producer"
+end
+
+WaterDrop.monitor.subscribe('transaction.aborted') do |_event|
+  puts "Global: Transaction aborted on any producer"
 end
 ```
 
@@ -487,7 +501,7 @@ Karafka producer transactions provide atomicity over streams, but users should b
     - **Exclusive Transactional Usage**: Should you configure a producer as transactional, be aware that it cannot then be used for non-transactional messaging, and all producer operations will be wrapped with a transaction.
 
 - **Kafka System Records and Offset Allocation**: Kafka transactions, by design, create an additional record in the topic partition. This record is a system record and doesn't contain any user data. However, this, along with the messages from aborted transactions, does occupy offsets. These offsets are not merely placeholders; they represent an actual record in the Kafka log. It's crucial to understand that aborted transactions, despite not delivering messages, take up space in the log and modify the offset count. In the Karafka Web UI, these are visible as system records. This behavior can sometimes lead to confusion, as users might observe a disparity between the number of user messages and the total count of records (including system records). Recognizing and understanding these system records can help users better manage and diagnose issues with their Kafka topics and transactions.
-  
+
     Below, you can find an example of how the Karafka Web UI reports topic looks when all the records are created using the transactional producer:
 
     <p align="center">

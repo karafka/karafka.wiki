@@ -28,7 +28,7 @@ Below, you can find a conceptual diagram of how the discovery process works:
 
 Upon detecting a new topic, Karafka seamlessly integrates its operations just as with pre-existing ones. Notably, regexp patterns identify topics even during application initialization, ensuring compatibility with topics established prior, provided they haven't been previously defined in the routes.
 
-!!! Warning "Regexp Implementation Differences"
+!!! warning "Regexp Implementation Differences"
 
     The underlying `librdkafka` library utilizes a regexp engine from a `libc` library. It's crucial to note that this engine supports a POSIX-compatible regular expression format, which is not fully aligned with the regexp engine used by Ruby. Given these differences, it's highly advisable to conduct thorough testing of your regexp patterns to confirm that the dynamic topics you intend to match are not only visible within Karafka and the Karafka Web UI but are also being consumed as expected. The discrepancies between the regexp engines could lead to unexpected behaviors. You can read more about this topic in [this](Pro-Routing-Patterns#differences-in-regexp-evaluation-between-ruby-and-libc) section.
 
@@ -277,7 +277,7 @@ end
 
 You can limit the process operations to only specific patterns:
 
-```bash
+```shell
 # This code will not run topics and patterns other than `dlqs_pattern`
 #
 # You can use space to provide more patterns
@@ -286,7 +286,7 @@ bundle exec karafka server --include-topics dlqs_pattern
 
 as well as you can exclude patterns from being part of the operations:
 
-```bash
+```shell
 # This code will run ony topics and patterns other than `dlqs_pattern`
 #
 # You can use space to provide more patterns
@@ -368,7 +368,7 @@ To bridge the gap and verify that your regular expressions work as expected in b
 
 Here's how you can test a POSIX regular expression in a Unix-like terminal:
 
-```bash
+```shell
 echo 'sample_string' | grep -E 'posix_regex'
 ```
 
@@ -378,24 +378,24 @@ We also recommend creating a test helper class or method to ensure consistency i
 def ruby_posix_regexp_same?(test_string, ruby_regex)
   # Prepare POSIX regex from Ruby regex
   posix_regex = ruby_regex.source
-  
+
   # Evaluate regex in Ruby
   ruby_match = !!(test_string =~ ruby_regex)
-  
+
   # Prepare command for bash execution
   grep_command = "echo '#{test_string}' | grep -E '#{posix_regex}' > /dev/null"
-  
+
   # Evaluate regex in bash (POSIX)
   posix_match = system(grep_command)
-  
+
   # Compare results
   comparison_result = ruby_match == posix_match
-  
+
   # Remove printing for automated specs
   puts "Ruby match: #{ruby_match}"
   puts "POSIX match: #{posix_match}"
   puts "Comparison: #{comparison_result}"
-  
+
   comparison_result
 end
 ```

@@ -12,7 +12,7 @@
 
 Karafka responds to a few signals. On a Unix machine, you can use the `kill` binary or the `Process.kill` API in Ruby, e.g.
 
-```
+```text
 kill -TTIN pid
 Process.kill("TTIN", pid)
 ```
@@ -21,7 +21,7 @@ Process.kill("TTIN", pid)
 
 Karafka will respond to `TTIN` by printing backtraces for all threads to the logger.  This is useful for debugging if you have a Karafka process that appears dead or stuck.
 
-```
+```text
 Thread TID-c70x
 processing/jobs_queue.rb:64:in `pop'
 processing/jobs_queue.rb:64:in `pop'
@@ -36,7 +36,7 @@ instrumentation/logger_listener.rb:77:in `on_process_notice_signal'
 ...
 ```
 
-!!! note ""
+!!! note
 
     You need to have the `LoggerListener` enabled for this signal to print. It is enabled by default, so this signal should work out of the box unless you altered that.
 
@@ -48,7 +48,7 @@ Using `TSTP` allows you to gracefully finish all the work and shut down without 
 
 Use `TSTP` + `TERM` to guarantee shut down within a period. The best practice is sending `TSTP` at the start of deployment and `TERM` at the end.
 
-!!! note ""
+!!! note
 
     You still need to send `TERM` to exit the Karafka process.
 

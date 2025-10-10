@@ -24,13 +24,15 @@ There are two embedding API calls that you need to connect to your main process 
 - `::Karafka::Embedded.start` - Starts Karafka without process supervision and ownership of signals in a background thread. This method is non-blocking, and it won't interrupt other things running
 - `::Karafka::Embedded.stop` - Stops Karafka in a blocking fashion. It waits for all the current work to be done and then shuts down all the threads, connections, etc.
 
-!!! Tip "Safe and Unsafe Trap Context Usage"
+!!! tip "Safe and Unsafe Trap Context Usage"
 
     It is safe to use both `#quiet` and `#stop` from the trap context of a process that controls the execution in embedded mode, but it is **not** safe to run `#start` from the trap context.
 
 ### Usage with Puma
 
 In a cluster mode:
+
+**For Puma < 7:**
 
 ```ruby
 # config/puma.rb 
@@ -49,7 +51,28 @@ on_worker_shutdown do
 end
 ```
 
+**For Puma >= 7:**
+
+```ruby
+# config/puma.rb 
+
+workers 2
+threads 1, 3
+
+preload_app!
+
+before_worker_boot do
+  ::Karafka::Embedded.start
+end
+
+before_worker_shutdown do
+  ::Karafka::Embedded.stop
+end
+```
+
 In a single node mode:
+
+**For Puma < 7:**
 
 ```ruby
 # config/puma.rb 
@@ -62,6 +85,23 @@ end
 
 # There is no `on_worker_shutdown` equivalent for single mode
 @config.options[:events].on_stopped do
+  ::Karafka::Embedded.stop
+end
+```
+
+**For Puma >= 7:**
+
+```ruby
+# config/puma.rb 
+
+preload_app!
+
+@config.options[:events].after_booted do
+  ::Karafka::Embedded.start
+end
+
+# There is no `before_worker_shutdown` equivalent for single mode
+@config.options[:events].after_stopped do
   ::Karafka::Embedded.stop
 end
 ```
@@ -172,7 +212,7 @@ When a background processing thread has normal priority (0), it holds the GVL fo
 Karafka.setup do |config|
   # Worker thread priority (default: -1 = 50ms quantum)
   config.worker_thread_priority = -2  # 25ms quantum for embedded mode
-  
+
   # Listener thread priority remains internal
   # config.internal.connection.listener_thread_priority = 0
 end
@@ -182,6 +222,8 @@ The default worker thread priority is -1 (50ms quantum) to prevent CPU-intensive
 
 Here's the recommended configuration for different scenarios:
 
+**For Puma < 7:**
+
 ```ruby
 # Puma configuration
 on_worker_boot do
@@ -189,10 +231,26 @@ on_worker_boot do
     # Lower quantum for better request responsiveness
     config.worker_thread_priority = -2
   end
-  
+
   ::Karafka::Embedded.start
 end
+```
 
+**For Puma >= 7:**
+
+```ruby
+# Puma configuration
+before_worker_boot do
+  Karafka.setup do |config|
+    # Lower quantum for better request responsiveness
+    config.worker_thread_priority = -2
+  end
+
+  ::Karafka::Embedded.start
+end
+```
+
+```ruby
 # Sidekiq configuration  
 Sidekiq.configure_server do |config|
   config.on(:startup) do
@@ -200,7 +258,7 @@ Sidekiq.configure_server do |config|
       # Sidekiq's own processing may benefit from less aggressive priority
       config.worker_thread_priority = -1
     end
-    
+
     ::Karafka::Embedded.start
   end
 end
@@ -208,6 +266,6 @@ end
 
 The listener thread priority (internal setting `internal.connection.listener_thread_priority`, default 0) should not be modified unless necessary. Listener threads efficiently release the GVL while waiting for poll results, making the standard 100ms quantum appropriate for their workload.
 
-!!! Warning "Performance Trade-offs"
+!!! warning "Performance Trade-offs"
 
     Lower priorities reduce GVL time per quantum, which can slightly increase message processing latency. However, this trade-off usually improves overall system responsiveness. Monitor your specific workload and adjust priorities accordingly - the practical range is -3 to 3, with -3 providing the minimum 20ms quantum in practice due to Ruby's internal tick system.

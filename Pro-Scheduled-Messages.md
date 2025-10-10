@@ -60,7 +60,7 @@ This approach simplifies setting up scheduled messages, making them accessible w
 
 When `scheduled_messages` is invoked, this command will automatically create appropriate entries for Karafka [Declarative Topics](Declarative-Topics). This means that all you need to do is to run the:
 
-```bash
+```shell
 bundle exec karafka topics migrate
 ```
 
@@ -135,7 +135,7 @@ If you do not use Declarative Topics, please make sure to create those topics ma
   </tbody>
 </table>
 
-!!! Warning "Topic Partition Consistency Required"
+!!! warning "Topic Partition Consistency Required"
 
     When manually creating or reconfiguring topics for scheduled messages, ensure that both topics have the **same** number of partitions. This consistency is crucial for maintaining the integrity and reliability of the message scheduling and state tracking processes.
 
@@ -331,9 +331,9 @@ enveloped = Karafka::Pro::ScheduledMessages.schedule(
 )
 ```
 
-!!! Warning "Ensure Unique Custom Keys"
+!!! warning "Ensure Unique Custom Keys"
 
-     The custom key you use must remain unique within the scheduler topic's partition context. Reusing the same key for multiple messages in the same partition is not advisable, as each subsequent message will overwrite the previous one in the scheduling system, regardless of their scheduled times.
+    The custom key you use must remain unique within the scheduler topic's partition context. Reusing the same key for multiple messages in the same partition is not advisable, as each subsequent message will overwrite the previous one in the scheduling system, regardless of their scheduled times.
 
 If you must ensure that particular messages are dispatched in a specific order, you can utilize the `partition_key` field in the envelope. While the key may still be automatically generated to maintain uniqueness, setting the `partition_key` to a value that matches the underlying message key ensures that:
 
@@ -375,11 +375,11 @@ The unique key is critical in the cancellation process for several reasons:
 
 - **Avoiding Conflicts**: By maintaining unique keys for each message, you prevent potential issues where multiple messages might be inadvertently affected by a single cancellation command.
 
-!!! Hint "Custom Keys and Automatic Key Generation"
+!!! tip "Custom Keys and Automatic Key Generation"
 
     When scheduling a message, if you choose to use a custom key or rely on the automatically generated key by Karafka, it's important to use the same key consistently for both scheduling and canceling the message. This consistency helps prevent errors and ensures that the correct message is targeted for cancellation.
 
-!!! Hint "Handling Cancellations with `partition_key`"
+!!! tip "Handling Cancellations with `partition_key`"
 
     If the message was scheduled with a `partition_key` to maintain a specific order or partition consistency, it is advisable to use the same `partition_key` during cancellation. This practice helps manage related messages within the same partition effectively and maintains the order and integrity of operations within that partition.
 
@@ -467,12 +467,12 @@ Additionally, the Web UI offers a detailed exploration of scheduled messages, sh
   <img src="https://cdn.karafka.io/assets/misc/printscreens/web-ui/scheduled_messages.png" alt="karafka web scheduled messages state" />
 </p>
 
-!!! Warning "Future Day Cancellation Reporting Limitations"
+!!! warning "Future Day Cancellation Reporting Limitations"
 
     The Web UI scheduled messages reporting will not reflect cancellations of scheduled messages for days beyond the current day. This limitation is a performance optimization that allows the system to store statistics for upcoming days without having to maintain complete data for each future day.
-    
+
     While cancellation statistics for the current day are 100% accurate, cancellations for future days will only be reflected in the reporting once that day becomes the current day. This approach significantly reduces memory usage and processing overhead, as the system only needs to maintain detailed schedule data for the current day rather than for all future scheduled messages.
-    
+
     When you cancel a scheduled message for a future day, the cancellation is properly recorded in Kafka, but the Web UI statistics will not be updated until that day arrives and the full schedule for that day is loaded into memory.
 
 ## Error Handling and Retries

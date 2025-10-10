@@ -131,7 +131,7 @@ class MyConsumer
   def enhance_dlq_message(dlq_message, skippable_message)
     # Restore previous partitioning behavior by using source partition as key
     dlq_message[:key] = skippable_message.partition.to_s
-    
+
     # Optionally preserve original key in headers for reference
     dlq_message[:headers]['source_key'] = skippable_message.raw_key.to_s
   end
@@ -212,7 +212,7 @@ The Kubernetes health check listeners now return a `200 OK` status with a JSON r
 
 **Before**:
 
-```
+```text
 HTTP/1.1 204 No Content
 Content-Type: text/plain
 
@@ -221,7 +221,7 @@ Content-Type: text/plain
 
 **After**:
 
-```
+```text
 HTTP/1.1 200 OK
 Content-Type: application/json
 Content-Length: 156

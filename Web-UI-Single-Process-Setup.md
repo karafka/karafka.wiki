@@ -10,7 +10,7 @@
 
 # Single Process Setup
 
-!!! Info "Single Process Setup Limitation"
+!!! info "Single Process Setup Limitation"
 
     If you're embedding the Karafka Web UI directly into your Rails routes or Rackup, the Single Process Setup is not advisable. This approach is suited only for deploying the Web UI as a standalone dedicated process.
 
@@ -38,7 +38,7 @@ Single Process Setup provides few benefits over the default one:
 
 ## Configuration
 
-!!! Hint "Puma Configuration Depends on Node Mode"
+!!! tip "Puma Configuration Depends on Node Mode"
 
     Your `puma.rb` configuration depends on whether you run Puma in a single-node or cluster mode.
 
@@ -47,6 +47,8 @@ To operate the Karafka Web UI in the single process mode, a couple of essential 
 1. You need to enable the Embedding functionality that allows the karafka server to run directly within the Puma process. To do so, alter your `puma.rb` to start and stop Karafka during its lifecycle:
 
 1.1. Use this config when your Puma operates in a cluster mode:
+
+**For Puma < 7:**
 
 ```ruby
 # config/puma.rb
@@ -67,7 +69,30 @@ on_worker_shutdown do
 end
 ```
 
+**For Puma >= 7:**
+
+```ruby
+# config/puma.rb
+# Use only when your Web UI Puma does not host your main application!
+# Use when you run your Puma in a cluster mode
+
+workers 2
+threads 1, 3
+
+preload_app!
+
+before_worker_boot do
+  ::Karafka::Embedded.start
+end
+
+before_worker_shutdown do
+  ::Karafka::Embedded.stop
+end
+```
+
 1.2. Use this configuration when running Puma in a single node mode:
+
+**For Puma < 7:**
 
 ```ruby
 preload_app!
@@ -78,6 +103,21 @@ end
 
 # There is no `on_worker_shutdown` equivalent for single mode
 @config.options[:events].on_stopped do
+  ::Karafka::Embedded.stop
+end
+```
+
+**For Puma >= 7:**
+
+```ruby
+preload_app!
+
+@config.options[:events].after_booted do
+  ::Karafka::Embedded.start
+end
+
+# There is no `before_worker_shutdown` equivalent for single mode
+@config.options[:events].after_stopped do
   ::Karafka::Embedded.stop
 end
 ```

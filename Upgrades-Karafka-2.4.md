@@ -10,11 +10,11 @@
 
 # Upgrading to Karafka 2.4
 
-!!! Danger "Breaking Changes"
+!!! danger "Breaking Changes"
 
     This release contains **BREAKING** changes.
 
-     Because consumer mappers have been removed, **you must take action** in your routing to align the naming convention with the old one. This is of the **utmost criticality**.
+    Because consumer mappers have been removed, **you must take action** in your routing to align the naming convention with the old one. This is of the **utmost criticality**.
 
 !!! tip "Pro & Enterprise Upgrade Support"
 
@@ -242,7 +242,7 @@ The decision to retire the default consumer group naming strategy in Karafka was
 
 Given these considerations, the decision to retire the consumer mapper concept was made to streamline Karafka's architecture, enhance clarity and usability, and mitigate issues stemming from the outdated one-way mapping assumption.
 
-!!! Warning "Custom Mapper Naming Strategy Alignment"
+!!! warning "Custom Mapper Naming Strategy Alignment"
 
     If you've used a custom mapper, align your naming to match the new setup according to your mapper behavior.
 
@@ -362,7 +362,7 @@ Karafka CLI commands must be aligned, such as `bundle exec karafka server --excl
 
 Commands related to topics and subscription groups are not affected.
 
-```bash
+```shell
 # Assuming that client_id is `my-app`
 
 # Replace
@@ -476,7 +476,7 @@ Karafka::Web.setup do |config|
 end
 ```
 
-!!! Warning "Mandatory Topic Creation After Opt-Out"
+!!! warning "Mandatory Topic Creation After Opt-Out"
 
     If you disable consumers management and probing UI in Karafka `2.4` by setting `commanding.active` to `false`, you must still create the relevant topic. Use `bundle exec karafka-web migrate` for automatic creation or add it manually. Skipping this step can lead to application issues, even with the feature turned off.
 

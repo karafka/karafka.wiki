@@ -54,21 +54,13 @@ Swarm Mode in Karafka brings several advantages, especially for applications dea
 
 ## Supported Operating Systems
 
-When leveraging Karafka's Swarm Mode for your application, it's crucial to understand the operating system compatibility, mainly due to specific API dependencies. Swarm Mode's efficient process management and supervision rely heavily on the Pidfd API, a feature that is inherently tied to the Linux operating system.
-
-The Pidfd API provides a more reliable mechanism for process management by allowing the creation of process file descriptors. This feature significantly enhances the ability of the supervisor process in Swarm Mode to monitor, control, and manage worker processes without the typical race conditions associated with traditional PID-based management.
-
-However, using the Pidfd API comes with a specific requirement: it is only available on Linux operating systems with a kernel version that supports Pidfd. To utilize Karafka's Swarm Mode, your Linux system must run a kernel version that supports the Pidfd API. This functionality was introduced in the Linux kernel 5.3 and has seen gradual improvements and enhancements in subsequent releases. Therefore, ensuring your system operates on Linux kernel 5.3 or later is essential for leveraging all the benefits of Swarm Mode.
-
-!!! Abstract "Linux Kernel 5.3+ Requirement for Karafka Swarm Mode due to Pidfd API Dependency"
-
-    Karafka's Swarm Mode requires a Linux OS with kernel version 5.3 or later due to its reliance on the Pidfd API for advanced process management. This ensures efficient and reliable supervision of worker processes in Swarm Mode, exclusive to Linux environments compatible with Pidfd.
+Karafka's Swarm Mode supports both Linux and macOS.
 
 ## Getting Started with Swarm Mode
 
 The startup command deviates slightly from the traditional server start command to activate Swarm Mode. Instead of starting your Karafka application with the usual `bundle exec karafka server`, you will invoke Swarm Mode using:
 
-```
+```shell
 bundle exec karafka swarm
 ```
 
@@ -80,7 +72,7 @@ When starting your application in Swarm Mode using bundle exec karafka swarm, it
 
 The CLI options allow for the efficient limitation of topics, subscription groups, and consumer groups that should operate within the Swarm. You can start a Swarm Mode instance that focuses on processing specific parts of your Kafka infrastructure. For example, you might want to isolate certain consumer groups or topics to dedicated swarms for performance reasons or to manage resource allocation more effectively.
 
-```bash
+```shell
 # Run swarm and include only given consumer groups
 bundle exec karafka swarm --include-consumer-groups group_name1,group_name3
 
@@ -187,7 +179,7 @@ class KarafkaApp < Karafka::App
 end
 ```
 
-!!! Abstract "Health Checks vs. `max_wait_time`"
+!!! abstract "Health Checks vs. `max_wait_time`"
 
     In Swarm Mode, ensure `max_wait_time` doesn't exceed the `node_report_timeout` interval (default 60 seconds). Setting it too high could prevent nodes from reporting their health promptly, affecting system monitoring and stability.
 
@@ -253,7 +245,7 @@ Preloading in the Swarm Mode, akin to Puma and Sidekiq Enterprise practices, off
 
 When the supervisor process forks a worker, the child inherits open file descriptors and potentially other resources like network connections. Inherited resources can cause unexpected behavior or resource leaks if not properly managed. To address this, Karafka, similar to Puma, provides hooks that allow for resource cleanup and reinitialization before and after forking:
 
-!!! Tip "Automatic Reconfiguration of Karafka Internals Post-Fork"
+!!! tip "Automatic Reconfiguration of Karafka Internals Post-Fork"
 
     All Karafka internal components, including the Karafka producer, will be automatically reconfigured post-fork, eliminating the need for manual reinitialization of these elements. Focus solely on reconfiguring any external components or connections your application relies on, such as databases or APIs, as these are not automatically reset. This automatic reconfiguration ensures that Karafka internals are immediately ready for use in each forked process, streamlining multi-process management.
 
@@ -309,7 +301,7 @@ If you want to measure gains within your particular application under given cond
 
 This script calculates and displays memory usage details for processes matching a specified pattern (e.g., "karafka") on a Linux system, utilizing the `smem` tool. It retrieves the Proportional Set Size (PSS), Unique Set Size (USS), and Resident Set Size (RSS) for each process, which helps in understanding both individual and collective memory usage, including shared memory aspects.
 
-```bash
+```shell
 #!/bin/bash
 
 # Get USS, PSS, and RSS values for processes matching the pattern
@@ -362,7 +354,7 @@ echo "Total Memory Used: $TOTAL_PSS_MB MB"
 
 When executed, you will get similar output:
 
-```bash
+```shell
 ./rss.sh
 
 PID    | RSS Memory (MB) | PSS Memory (MB)
@@ -457,7 +449,7 @@ These statuses offer valuable diagnostics, enabling targeted interventions to ma
 
 When deploying a swarm within a Kubernetes cluster, it is recommended to use the swarm liveness listener to supervise only the supervisor process. This specialized liveness probe ensures that the Kubernetes orchestrator accurately reflects the Karafka supervisor's state, enhancing your deployment's reliability.
 
-Please refer to our Kubernetes [documentation](Deployment#kubernetes) for more information on configuring the swarm liveness listener and other deployment considerations.
+Please refer to our Kubernetes [documentation](Operations-Deployment#kubernetes) for more information on configuring the swarm liveness listener and other deployment considerations.
 
 ## Signal Handling
 
@@ -529,7 +521,7 @@ Karafka.monitor.subscribe('swarm.node.after_fork') do
     p_config.logger = Karafka::App.config.logger
     # Copy and map all the Kafka configuration or replace with your own
     p_config.kafka = ::Karafka::Setup::AttributesMap.producer(Karafka::App.config.kafka.dup)
-    
+
     # Add any node-specific configurations here
     p_config.kafka[:'client.id'] = "#{Karafka::App.config.client_id}-#{Process.pid}"
   end
@@ -579,7 +571,7 @@ This approach will ensure that:
 1. Transactions from different nodes won't interfere with each other
 1. The producer can maintain proper transaction isolation and exactly once semantics
 
-!!! Warning "Transactional ID Conflicts"
+!!! warning "Transactional ID Conflicts"
 
     Failing to set unique `transactional.id` values for each node will result in producers fencing each other off, leading to failed transactions and potential data consistency issues. Always ensure each node's producer has a unique transactional ID.
 

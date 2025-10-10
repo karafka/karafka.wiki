@@ -125,7 +125,7 @@ Error details:
 
 Dead insights allowing to navigate through DLQ topics and messages that were dispatched to them.
 
-!!! Tip "Automatic Qualification of DLQ Topics"
+!!! tip "Automatic Qualification of DLQ Topics"
 
     Web UI will automatically classify any topics that contain `dlq` or `dead_letter` in their names - irrespective of case - as Dead Letter Queue (DLQ) topics. This means topics labeled with variations such as `DLQ`, `dlq`, `Dead_Letter`, or `DEAD_LETTER` will be viewed and managed under the DLQ view. 
 
@@ -163,7 +163,7 @@ Karafka::Web.setup do |config|
   config.ui.custom_css = '/path/to/your/custom.css'
   # or inline CSS
   config.ui.custom_css = '.dashboard { background-color: #f5f5f5; }'
-  
+
   # Custom JavaScript configuration
   config.ui.custom_js = '/path/to/your/custom.js'
   # or inline JavaScript

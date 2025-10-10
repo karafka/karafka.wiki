@@ -10,7 +10,7 @@
 
 # Upgrading to Web UI 0.11
 
-!!! Hint "Version Compatibility Requirement"
+!!! tip "Version Compatibility Requirement"
 
     Karafka Web UI `0.11` **requires** Karafka `2.5` - these components must be upgraded together. Attempting to run Web UI `0.11` with older versions of Karafka will result in compatibility errors. Please ensure you upgrade both components as part of the same deployment process. Karafka `2.5` Upgrade Guide can be found [here](Upgrades-Karafka-2.5).
 
@@ -42,7 +42,7 @@ Karafka::Web.setup do |config|
   config.topics.consumers.reports.name = 'karafka_consumers_reports'
   config.topics.consumers.commands.name = 'karafka_consumers_commands'
   config.topics.errors.name = 'karafka_errors'
-  
+
   # Optional: You can also customize the topic configs if needed
   # Example:
   # config.topics.errors.config = {

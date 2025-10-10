@@ -73,16 +73,17 @@ Karafka and its components versions or release series are categorized below into
 
 We officially provide support for all the versions of Ruby that are not EOL, and we align with their EOL schedule.
 
-!!! note ""
+!!! note
 
     If you are using an older Ruby version, Karafka may still work. The EOL table indicates versions we officially test and support.
 
 | Version | Status      | EOL date   |
 |---------|-------------|------------|
+| 3.5     | Preview     | 2029-09-30 |
 | 3.4     | Active      | 2028-09-30 |
 | 3.3     | Active      | 2027-09-30 |
 | 3.2     | Active      | 2026-09-30 |
-| 3.1     | Maintenance | 2025-09-30 |
+| 3.1     | EOL         | 2025-09-30 |
 | 3.0     | EOL         | 2024-09-30 |
 | 2.7     | EOL         | 2024-05-30 |
 | 2.6     | EOL         | 2022-04-12 |
@@ -156,7 +157,7 @@ The following table outlines Kafka-compatible platforms that have been reported 
   </tbody>
 </table>
 
-!!! Info "Compatibility Status Explanation"
+!!! info "Compatibility Status Explanation"
     This table reflects our current knowledge about compatibility with different Kafka-compatible platforms. "Verified" indicates whether the Karafka users have independently confirmed compatibility. "Production Usage" reflects reported usage by the community.
 
 #### Compatibility Levels

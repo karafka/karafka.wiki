@@ -20,6 +20,7 @@
 - [Components](Components)
 - [FAQ](FAQ)
 - [Support](Support)
+- [Status](Status)
 
 ## Web UI
 
@@ -60,21 +61,29 @@
 - [Variants](WaterDrop-Variants)
 - [Custom Partitioners](WaterDrop-Custom-Partitioners)
 - [Idempotence and Acknowledgements](WaterDrop-Idempotence-and-Acknowledgements)
+- [Connection Management](WaterDrop-Connection-Management)
+- [Connection Pool](WaterDrop-Connection-Pool)
+- [Async Ecosystem Integration](WaterDrop-Async-Integration)
+- [Instrumentation Events](WaterDrop-Instrumentation-Events)
 
 ## Production Usage
 
 - [Development vs Production](Development-vs-Production)
 - [Signals and States](Signals-and-States)
-- [Deployment](Deployment)
-    - [systemd (+ Capistrano)](Deployment#systemd-capistrano)
-    - [Docker](Deployment#docker)
-    - [AWS + MSK (Fully Managed Apache Kafka)](Deployment#aws-msk-fully-managed-apache-kafka)
-    - [Heroku](Deployment#heroku)
-    - [Kubernetes](Deployment#kubernetes)
-    - [Confluent Cloud](Deployment#confluent-cloud)
-    - [Custom OAuth Token Providers](Deployment#custom-oauth-token-providers)
 - [Monitoring and Logging](Monitoring-and-Logging)
+- [Instrumentation Events](Instrumentation-Events)
 - [Error Handling and back off policy](Error-handling-and-back-off-policy)
+
+## Operations
+
+- [Deployment](Operations-Deployment)
+    - [systemd (+ Capistrano)](Operations-Deployment#systemd-capistrano)
+    - [Docker](Operations-Deployment#docker)
+    - [AWS + MSK (Fully Managed Apache Kafka)](Operations-Deployment#aws-msk-fully-managed-apache-kafka)
+    - [Heroku](Operations-Deployment#heroku)
+    - [Kubernetes](Operations-Deployment#kubernetes)
+    - [Confluent Cloud](Operations-Deployment#confluent-cloud)
+    - [Custom OAuth Token Providers](Operations-Deployment#custom-oauth-token-providers)
 
 ## Advanced
 
@@ -121,7 +130,9 @@
 - [Rotating credentials](Pro-Rotating-Credentials)
 - [Pro FAQ](Pro-FAQ)
 - [Pro Support](Pro-Support)
+- [Commercial License](Pro-License-Comm)
 - [Security](Pro-Security)
+- [Compliance Certifications](Pro-Compliance-Certifications)
 - [HIPAA, PHI, PII Support](Pro-HIPAA-PHI-PII-Support)
 - [FIPS Support](Pro-FIPS-Support)
 - [Enterprise](Pro-Enterprise)
@@ -186,7 +197,7 @@
 
 ## Kafka
 
-- [Setting Up](Kafka-Setting-Up)
+- [Setting Up Kafka](Kafka-Setting-Up)
 - [Topic Configuration](Kafka-Topic-Configuration)
 - [Cluster Configuration](Kafka-Cluster-Configuration)
 

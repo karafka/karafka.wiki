@@ -60,7 +60,7 @@ To start using Recurring Tasks, follow a few essential setup steps. These tasks 
 
 Fugit is a cron parsing library not included in Karafka's dependencies by default but is required for defining and managing recurring tasks. Add it to your Gemfile and run `bundle install`:
 
-```
+```ruby
 # Other dependencies..
 gem 'fugit'
 gem 'karafka'
@@ -91,13 +91,13 @@ This will automatically create a special consumer group dedicated to the consump
 
 ### Creating Required Kafka Topics
 
-!!! Tip "Review Replication Factor Configuration"
+!!! tip "Review Replication Factor Configuration"
 
     Before deploying to production, it is crucial to read the [Replication Factor Configuration for the Production Environment](Pro-Recurring-Tasks#replication-factor-configuration-for-the-production-environment) section. Ensuring the correct replication factor is set is vital for maintaining your Kafka topics' high availability and fault tolerance.
 
 When `recurring_tasks(true)` is invoked, this command will automatically create appropriate entries for Karafka [Declarative Topics](Declarative-Topics). This means that all you need to do is to run the:
 
-```bash
+```shell
 bundle exec karafka topics migrate
 ```
 
@@ -181,7 +181,7 @@ end
 
 To define recurring tasks, use the `Karafka::Pro::RecurringTasks.define` method. This method allows you to specify the version of the schedule and define one or more tasks with their cron schedule and corresponding execution block.
 
-!!! Tip "Task ID Naming Convention"
+!!! tip "Task ID Naming Convention"
 
     The `id` field used in defining tasks must comply with the following regular expression: `/\A[a-zA-Z0-9_-]{1,}\z/`. This means that the `id` must consist only of alphanumeric characters, underscores (`_`), or hyphens (`-`). No spaces or special characters are allowed; it must be at least one character long.
 
@@ -222,7 +222,7 @@ The configuration for Recurring Tasks is done in the Karafka application's setup
 class KarafkaApp < Karafka::App
   setup do |config|
     # Other configurations...
-    
+
     # Configuring Recurring Tasks
     config.recurring_tasks.group_id = 'custom_group_id'
     # Run the scheduler every 10 seconds
@@ -307,7 +307,7 @@ By default, after each task is executed, Karafka produces a log entry in the rec
 ### Benefits of Task Execution Logging
 
 - **Auditability**: Logging each task execution provides a comprehensive audit trail, allowing you to track when tasks were executed and their outcomes. This is crucial for maintaining transparency and accountability in your system.
-  
+
 - **Monitoring and Debugging**: The log entries enable effective monitoring and debugging of task executions. By analyzing these logs, you can identify patterns of failures or performance issues and address them proactively.
 
 - **Operational Insights**: The logs offer valuable insights into the operational efficiency of your recurring tasks, helping you optimize schedules and improve overall system performance.
@@ -348,7 +348,7 @@ end
 The Karafka Web UI provides comprehensive tools for managing and monitoring recurring tasks:
 
 - **Inspect and Control Tasks**: You can view, enable, disable, and trigger recurring tasks directly from the Web UI. This allows for real-time management and ensures tasks run as expected.
-  
+
 - **Execution Logs**: The Web UI enables you to explore the logs of task executions, offering insights into when tasks were executed, their outcomes, and whether any issues occurred.
 
 ![karafka web ui](https://cdn.karafka.io/assets/misc/printscreens/web-ui/recurring-tasks.png)
@@ -380,7 +380,7 @@ By isolating the recurring tasks execution in its own consumer process, you ensu
 
 Karafka provides CLI flag to facilitate running only dedicated consumer groups:
 
-```
+```shell
 bundle exec karafka server --include-consumer-groups karafka_web,karafka_recurring_tasks
 ```
 

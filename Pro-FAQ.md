@@ -101,7 +101,7 @@ The combination of commercial success, proven scale, and active development crea
 
 ## To become a Karafka Pro user, do I need to follow the LICENSE-COMM terms?
 
-Yes, it is required to accept the [LICENSE-COMM](https://github.com/karafka/karafka/blob/master/LICENSE-COMM) terms to become a Karafka Pro user.
+Yes, it is required to accept the [LICENSE-COMM](Pro-License-Comm) terms to become a Karafka Pro user.
 
 ## Is there a trial version?
 
@@ -113,7 +113,7 @@ The trial license does **not** grant you our Pro commercial support.
 
 ## What is the license?
 
-See [LICENSE-COMM](https://github.com/karafka/karafka/blob/master/LICENSE-COMM) in the root of the Karafka repo.
+See [LICENSE-COMM](Pro-License-Comm) on our documentation website.
 
 ## How does Pro licensing work?
 
@@ -176,7 +176,7 @@ In general, **yes**. The credentials are required to download the gems and your 
 
 If you are seeing the following error when trying to `bundle install`:
 
-```
+```text
 Fetching source index from https://gems.karafka.io/
 
 Bad username or password for https://LOGIN@gems.karafka.io/.
@@ -293,6 +293,8 @@ Karafka Enterprise can be purchased via invoice and purchase order if needed. Em
 ## Can you fill out my security or compliance documentation?
 
 Only for Karafka Enterprise tier.
+
+For information about why certain compliance certifications (SOC 2, ISO 27001) do not apply to Karafka as a self-hosted framework, see our [Compliance Certifications documentation](Pro-Compliance-Certifications).
 
 ## Can I request a change to the license terms?
 
@@ -461,7 +463,7 @@ The Karafka software runs on your servers. Karafka never has access to any priva
 
 ## Contact Info
 
-```
+```text
 Maciej Mensfeld, Karafka.io
 Sikorskiego 31/12
 34-400 Nowy Targ

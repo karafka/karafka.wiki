@@ -40,7 +40,7 @@ def consume
 end
 ```
 
-!!! note ""
+!!! note
 
     It is important to remember that the `#pause` invocation does **not** stop the processing flow. You need to do it yourself.
 
@@ -111,7 +111,7 @@ def consume
   messages.each do |message|
     results << Processor.call(message.payload)
   end
-  
+
   return if results.all? { |result| result == true }
 
   # Get back by 100 messages and reprocess data if anything went badly
@@ -203,7 +203,7 @@ def consume
   messages.each do |message|
     results << Processor.call(message.payload)
   end
-  
+
   return if results.all? { |result| result == true }
 
   # Get back by 100 messages and reprocess data if anything went badly

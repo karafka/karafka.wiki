@@ -40,7 +40,7 @@ When used correctly and under healthy conditions (no ungraceful termination), Ka
 
 ## Architecture And Lifecycle
 
-!!! Tip "Introductory Overview"
+!!! tip "Introductory Overview"
 
     This section provides a high-level introduction to Karafka's architecture and lifecycle. For more comprehensive details on Karafka's internal mechanisms, configuration options, and operational best practices, please refer to other sections of this documentation where these concepts are explored in greater depth.
 
@@ -146,8 +146,8 @@ class OrdersConsumer < ApplicationConsumer
 end
 ```
 
-!!! Tip "Use Karafka Monitoring Hooks to Debug Consumer Failures"
-    
+!!! tip "Use Karafka Monitoring Hooks to Debug Consumer Failures"
+
     Use Karafka's monitoring hooks to debug these scenarios. Subscribe to the `error.occurred` event to get detailed info whenever a consumer error happens.
 
 ### Non-Thread-Safe Code or Shared Resource Issues
@@ -299,53 +299,53 @@ As of now, Karafka components have no known memory leaks. We take each report ex
 
 1. **Upgrade to the Latest Version**: Ensure you use the most recent versions of all Karafka ecosystem gems. Issues might have already been fixed in newer releases.
 
-2. **Check for External Dependencies**: Limit the use of non-default gems to eliminate issues that might arise from other libraries.
+1. **Check for External Dependencies**: Limit the use of non-default gems to eliminate issues that might arise from other libraries.
 
-3. **Simplify Concurrency**: Set the `concurrency` value to `1` to simplify the processing flow and identify if the issue is related to multi-threading.
+1. **Simplify Concurrency**: Set the `concurrency` value to `1` to simplify the processing flow and identify if the issue is related to multi-threading.
 
-```ruby
-class KarafkaApp < Karafka::App
-  setup do |config|
-    config.concurrency = 1
-  end
-end
-```
-
-4. **Use a Single Topic and Partition**: Test with a single topic and partition to reduce complexity and isolate the issue.
-
-```ruby
-class KarafkaApp < Karafka::App
-  setup do |config|
-    # ...
-  end
-
-  routes.draw do
-    topic :orders do
-      consumer OrdersConsumer
+    ```ruby
+    class KarafkaApp < Karafka::App
+      setup do |config|
+        config.concurrency = 1
+      end
     end
-  end
-end
-```
+    ```
 
-5. **Monitor Memory Usage**: Use tools like `memory_profiler` or `derailed_benchmarks` to monitor and profile memory usage in your Karafka application.
+1. **Use a Single Topic and Partition**: Test with a single topic and partition to reduce complexity and isolate the issue.
 
-6. **Check Configuration**: Verify your Karafka configuration for any unusual settings that might cause excessive memory usage.
+    ```ruby
+    class KarafkaApp < Karafka::App
+      setup do |config|
+        # ...
+      end
 
-7. **Review Logs**: Check your logs for any warnings or errors that might indicate a problem with memory management.
+      routes.draw do
+        topic :orders do
+          consumer OrdersConsumer
+        end
+      end
+    end
+    ```
 
-8. **Isolate the Problem**: Reproduce the issue in a controlled environment. Use minimal configuration and isolate the components one by one.
+1. **Monitor Memory Usage**: Use tools like `memory_profiler` or `derailed_benchmarks` to monitor and profile memory usage in your Karafka application.
 
-9. **Garbage Collection**: Force garbage collection and monitor if the memory usage drops. This can help determine if the issue is with Ruby's garbage collector.
+1. **Check Configuration**: Verify your Karafka configuration for any unusual settings that might cause excessive memory usage.
 
-```ruby
-GC.start
-```
+1. **Review Logs**: Check your logs for any warnings or errors that might indicate a problem with memory management.
 
-10. **Collect Diagnostic Data**: Gather detailed diagnostic data, including heap dumps and backtraces. This information will be crucial for debugging the issue.
+1. **Isolate the Problem**: Reproduce the issue in a controlled environment. Use minimal configuration and isolate the components one by one.
 
-```ruby
-Process.kill('TTIN', Process.pid)
-```
+1. **Garbage Collection**: Force garbage collection and monitor if the memory usage drops. This can help determine if the issue is with Ruby's garbage collector.
+
+    ```ruby
+    GC.start
+    ```
+
+1. **Collect Diagnostic Data**: Gather detailed diagnostic data, including heap dumps and backtraces. This information will be crucial for debugging the issue.
+
+    ```ruby
+    Process.kill('TTIN', Process.pid)
+    ```
 
 ### Understanding Memory Usage and Leaks
 
@@ -354,7 +354,7 @@ Karafka is designed to be efficient with memory, but many factors can contribute
 1. **Memory Bloat**: This occurs when your process's memory size keeps increasing over time, even if it is not actively processing a higher load. Common causes include:
    - Ruby gem issues or memory fragmentation.
    - Unreleased resources or objects being held in memory longer than necessary.
-   
+
 2. **Garbage Collection**: Ruby uses a garbage collector (GC) to manage memory. Sometimes, tweaking GC settings can help manage memory usage more effectively. You can experiment with environment variables like `RUBY_GC_HEAP_GROWTH_FACTOR`, `RUBY_GC_MALLOC_LIMIT`, and `RUBY_GC_OLDMALLOC_LIMIT` to optimize memory use.
 
 3. **External Dependencies**: Libraries and gems that your application depends on might have their own memory issues. Regularly update and monitor all dependencies.
@@ -374,13 +374,13 @@ If you have followed these steps and still believe there is a memory leak in Kar
 
 1. **Set `MALLOC_ARENA_MAX=2`**: This environment variable is the closest thing to a silver bullet if you are using Linux/glibc in production. Setting `MALLOC_ARENA_MAX=2` limits the number of memory arenas, which can significantly reduce memory fragmentation and overall memory usage.
 
-    ```sh
+    ```shell
     export MALLOC_ARENA_MAX=2
     ```
 
     On Heroku, you can set this configuration by running:
 
-    ```sh
+    ```shell
     heroku config:set MALLOC_ARENA_MAX=2
     ```
 
@@ -390,7 +390,7 @@ If you have followed these steps and still believe there is a memory leak in Kar
 
     To install `jemalloc`, follow these steps:
 
-    ```sh
+    ```shell
     sudo apt-get install libjemalloc-dev
     ```
 
@@ -470,7 +470,7 @@ end
 
 Available debug flags include: `generic`, `broker`, `topic`, `metadata`, `feature`, `queue`, `msg`, `protocol`, `cgrp`, `security`, `fetch`, `interceptor`, `plugin`, `consumer`, `admin`, `eos`, `mock`, `assignor`, `conf`, `all`
 
-!!! Warning "Debug Mode Usage Caution"
+!!! warning "Debug Mode Usage Caution"
 
     Using debug mode extensively, especially in production, may impact performance and generate large log files. Ensure you revert to regular settings once your issue is resolved.
 
@@ -478,7 +478,7 @@ When debug mode is configured correctly, Karafka will generate detailed logs to 
 
 Below is an example of what these debug logs might look like:
 
-```
+```text
 rdkafka: [thrd:app]: 127.0.0.1:9092/bootstrap: Enabled low-latency ops queue wake-ups
 rdkafka: [thrd:app]: 127.0.0.1:9092/bootstrap: Added new broker with NodeId -1
 rdkafka: [thrd:app]: 127.0.0.1:9092/bootstrap: Selected for cluster connection: bootstrap servers added (broker has 0 connection attempt(s))
@@ -544,7 +544,7 @@ If Karafka seems frozen or is not progressing:
 
 - This shows you what each thread is doing — e.g., stuck waiting on IO, DB, mutex, or sleeping. Works only when LoggerListener is enabled in your monitor setup (enabled by default).
 
-```bash
+```shell
 kill -TTIN <karafka_pid>
 ```
 

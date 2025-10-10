@@ -37,6 +37,10 @@ When idempotence is enabled in WaterDrop producer:
 - Kafka ensures that even if a message is retried, it will not be written again.
 - The producer will assign a sequence number to each message, and Kafka ensures that messages with the same sequence number are deduplicated.
 
+!!! info "Related: Fatal Error Recovery for Idempotent Producers"
+
+    Idempotent producers can encounter fatal errors that require producer reload. WaterDrop provides automatic recovery mechanisms for these scenarios. For details on fatal error handling and recovery configuration, see the [Error Handling - Idempotent Producer Fatal Error Recovery](WaterDrop-Error-Handling#fatal-error-recovery) section.
+
 ## Acknowledgements
 
 Acknowledgements (`acks`) dictate how the producer and the broker agree that a message has been successfully written. Kafka's acknowledgment system controls the level of durability and fault tolerance:
@@ -45,7 +49,7 @@ Acknowledgements (`acks`) dictate how the producer and the broker agree that a m
 - `acks` `1`: The producer waits for acknowledgment from the leader broker only. If the leader broker fails after acknowledgment, data can be lost.
 - `acks` `all`: The producer waits for acknowledgment from all in-sync replicas (ISRs). This provides the highest durability but introduces higher latency.
 
-!!! Tip "Per-Topic Acknowledgement Configuration in WaterDrop Variants"
+!!! tip "Per-Topic Acknowledgement Configuration in WaterDrop Variants"
 
     WaterDrop Variants support configuring acknowledgements on a **per-topic basis** while using the **same producer instance**. This flexibility allows different topics to have custom acknowledgement settings depending on the reliability and performance needs of the specific topic. 
 
@@ -85,7 +89,7 @@ end
 
 `min.insync.replicas` is the minimum number of replicas that must be in sync with the leader for a message to be considered successfully written when `acks` set to `all` is used. This setting works with the `acks` set to `all` producer setting to enforce durability guarantees.
 
-!!! Tip "Maintaining Data Integrity During Broker Failures"
+!!! tip "Maintaining Data Integrity During Broker Failures"
 
     If the number of in-sync replicas falls below this threshold (e.g., due to broker failure), Kafka will reject writes until the required number of replicas is back online.
 

@@ -29,7 +29,7 @@ class KarafkaApp < Karafka::App
 end
 ```
 
-```bash
+```shell
 bundle exec karafka server
 bundler: failed to load command: karafka
 Karafka::Errors::InvalidConfiguration: {:client_id=>["must be filled"]}
@@ -120,7 +120,7 @@ class EventsConsumer < ApplicationConsumer
 end
 ```
 
-!!! note ""
+!!! note
 
     Please note that `retrying?` indicates that an error occurred previously, but you may receive fewer or more messages and previously.
 
@@ -191,7 +191,7 @@ Karafka.monitor.subscribe 'error.occurred' do |event|
 end
 ```
 
-!!! note ""
+!!! note
 
     When doing batch operations, this message may not be the exact cause of the processing error.
 
@@ -211,9 +211,45 @@ Karafka keeps track of the last committed offset alongside Kafka when you mark a
   <img src="https://cdn.karafka.io/assets/misc/charts/on_errors_behaviour.svg" />
 </p>
 
-!!! note ""
+!!! note
 
     This behavior is different in the case of Virtual Partitions. Please refer to [this Wiki section](Pro-Virtual-Partitions#behaviour-on-errors) for more details.
+
+### Offset Management Errors
+
+Karafka supports immediate error raising for offset-related issues when `auto.offset.reset` is set to `error`. This configuration provides strict control over consumer behavior when encountering missing or invalid offsets, preventing reprocessing or skipping messages.
+
+```ruby
+class KarafkaApp < Karafka::App
+  setup do |config|
+    config.kafka = {
+      'bootstrap.servers': '127.0.0.1:9092',
+      # Raise errors immediately on offset issues
+      'auto.offset.reset': 'error'
+    }
+  end
+end
+```
+
+With this configuration:
+
+- **Missing Offsets**: When a consumer attempts to read from a partition with no committed offset, Karafka will immediately raise an error instead of automatically resetting to the earliest/latest
+- **Out-of-Range Offsets**: If the requested offset is no longer available (due to log retention), an error will be raised immediately
+
+This setting is particularly useful for:
+
+- **Strict Data Processing**: When you need a guarantee that no messages are skipped due to automatic offset resets
+- **Audit Requirements**: Applications requiring a complete processing history without automatic recovery
+- **Debugging**: Identifying offset-related issues in consumer group management
+
+!!! note "Alternative Offset Reset Strategies"
+
+    For less strict requirements, you can use:
+
+    - `'earliest'` or `'beginning'`: Reset to the oldest available message
+    - `'latest'` or `'end'`: Reset to the newest available message
+
+    These alternatives provide automatic recovery but may result in message skipping or reprocessing.
 
 ## Shutdown
 
@@ -236,6 +272,6 @@ Karafka employs multiple layers of error handling to manage issues seamlessly:
 
 In cases of unexpected errors within the listeners' loops, Karafka applies a final recovery strategy. This strategy involves resetting the client connection and restarting all associated resources. While this mechanism ensures continued operation, it is considered the last layer of defense.
 
-!!! Warning "User Responsibility for Listener Errors"
+!!! warning "User Responsibility for Listener Errors"
 
     Users should **not** rely on the final recovery strategy as a primary error-handling method. Any errors originating from listeners should be deeply investigated and resolved to prevent recurring issues. Proper error management at the listener level is crucial for maintaining the efficiency and reliability of your Karafka application.

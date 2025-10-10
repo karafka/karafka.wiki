@@ -10,7 +10,7 @@
 
 # Upgrading to Karafka 2.0
 
-!!! Danger "Further Breaking Changes Beyond 2.0"
+!!! danger "Further Breaking Changes Beyond 2.0"
 
     This document explicitly covers the upgrade process from Karafka `1.4` to `2.0`. If you plan to upgrade directly to a version higher than Karafka `2.0`, such as Karafka `2.4`, it is **absolutely essential** to review the upgrade guides for all intermediary versions. Notably, Karafka `2.4` introduces additional breaking changes that can be unexpected and potentially disruptive if you skip directly from `1.4` to `2.4` without following each version's upgrade path. Ignoring these steps may lead to significant issues in your application.
 
@@ -143,7 +143,7 @@ Sending heartbeats is no longer needed. Both `#trigger_heartbeat` and `trigger_h
 
 ## SASL, SSL, authentication
 
-Please read the [Deployment](Deployment) documentation to see appropriate configuration for given environment.
+Please read the [Deployment](Operations-Deployment) documentation to see appropriate configuration for given environment.
 
 You can optionally check the `librdkafka` [configuration documentation](Librdkafka-Configuration) as well.
 
@@ -324,13 +324,13 @@ Karafka::App.consumer_groups.map(&:id)
 
 ## Topic mappers are no longer supported
 
-!!! note ""
+!!! note
 
     Unless you used Heroku, you can probably skip this section.
 
 Topic mapping is no longer supported. Please prefix all of your topic names with the env `KAFKA_PREFIX`.
 
-You can read more about integrating Karafka 2.0 with Heroku [here](Deployment#heroku).
+You can read more about integrating Karafka 2.0 with Heroku [here](Operations-Deployment#heroku).
 
 ## Pidfile and daemonization support has been removed
 
