@@ -294,7 +294,26 @@ Dynamic Multiplexing in Karafka is about smartly adapting to the system's needs.
 
 There are two things you need to do to fully facilitate dynamic multiplexing:
 
-1. Make sure you use `cooperative-sticky` rebalance strategy either globally or within the selected subscription group:
+1. Make sure you use an advanced rebalance strategy either globally or within the selected subscription group:
+
+**Recommended (Kafka 4.0+ with KRaft):**
+
+```ruby
+class KarafkaApp < Karafka::App
+  setup do |config|
+    config.kafka = {
+      # Other kafka settings...
+      'group.protocol': 'consumer'  # KIP-848
+    }
+  end
+
+  routes.draw do
+    # ...
+  end
+end
+```
+
+**Alternative (Older Kafka versions):**
 
 ```ruby
 class KarafkaApp < Karafka::App
@@ -311,11 +330,11 @@ class KarafkaApp < Karafka::App
 end
 ```
 
-!!! warning "Always Use Cooperative-Sticky Rebalance with the Dynamic Mode"
+!!! warning "Always Use Advanced Rebalance Strategy with Dynamic Mode"
 
-    The `cooperative-sticky` rebalance strategy is strongly recommended for optimal performance in dynamic mode. Without it, every change in connection count (upscaling or downscaling) will trigger a consumer group-wide rebalance, potentially causing processing delays. 
+    An advanced rebalance strategy ([KIP-848](Kafka-New-Rebalance-Protocol) or `cooperative-sticky`) is strongly recommended for optimal performance in dynamic mode. Without it, every change in connection count (upscaling or downscaling) will trigger a consumer group-wide rebalance, potentially causing processing delays.
 
-    `cooperative-sticky` strategy minimizes these disruptions by allowing more gradual and efficient rebalancing, ensuring smoother operation and more consistent throughput.
+    These strategies minimize disruptions by allowing more gradual and efficient rebalancing, ensuring smoother operation and more consistent throughput.
 
 !!! warning "Caution Against Using Dynamic Connection Multiplexing with Long-Running Jobs"
 
@@ -411,3 +430,11 @@ This increased memory usage is particularly notable when messages are large or w
 ## Summary
 
 Karafka Multiplexing is a powerful tool designed to enhance the performance of your Kafka-based applications, especially under heavy load. Allowing multiple connections to the same topic from a single process provides a robust solution for handling high-volume data streams, optimizing resources, and ensuring high availability. Whether you're dealing with fluctuating workloads, aiming for high throughput, or seeking to improve fault tolerance, Multiplexing can provide significant benefits.
+
+---
+
+## See Also
+
+- [Concurrency and Multithreading](Concurrency-and-Multithreading) - Concurrency configuration
+- [Pro Non-Blocking Jobs](Pro-Non-Blocking-Jobs) - Non-blocking job processing
+- [Routing](Routing) - Routing and subscription group configuration

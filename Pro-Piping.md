@@ -44,12 +44,12 @@ end
 
 The following table describes the public methods available for message piping:
 
-| Method             | Description                                           |
-|--------------------|-------------------------------------------------------|
-| `pipe_async`       | Pipes a message to a specified topic asynchronously.  |
-| `pipe_sync`        | Pipes a message to a specified topic synchronously.   |
-| `pipe_many_async`  | Pipes multiple messages to a specified topic asynchronously. |
-| `pipe_many_sync`   | Pipes multiple messages to a specified topic synchronously. |
+| Method             | Description                                                      |
+|--------------------|------------------------------------------------------------------|
+| `pipe_async`       | Pipes a message to a specified topic asynchronously.             |
+| `pipe_sync`        | Pipes a message to a specified topic synchronously.              |
+| `pipe_many_async`  | Pipes multiple messages to a specified topic asynchronously.     |
+| `pipe_many_sync`   | Pipes multiple messages to a specified topic synchronously.      |
 
 ### Enhancing Messages with `#enhance_pipe_message`
 
@@ -115,3 +115,11 @@ Transactional piping ensures that message forwarding completes successfully or n
 ## Conclusion
 
 Karafka Pro's message piping feature significantly enhances the flexibility and efficiency of Kafka-based systems. Facilitating smooth data transfer between components without tight coupling enables the creation of scalable, maintainable, and robust distributed systems. Note, however, that this feature is part of Karafka Pro and requires a commercial license.
+
+---
+
+## See Also
+
+- [Producing Messages](Producing-Messages) - Basic message production
+- [WaterDrop Usage](WaterDrop-Usage) - Producer usage and configuration
+- [Monitoring and Logging](Operations-Monitoring-and-Logging) - System monitoring capabilities

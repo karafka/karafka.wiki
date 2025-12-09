@@ -114,9 +114,9 @@ Karafka Pro, upon transferring the message to the DLQ topic, aside from preservi
 - `source_consumer_group` - id of the consumer group that was consuming this message
 - `source_trace_id` - distributed tracing identifier from the original message processing. Can be used to correlate dispatches with errors visible in the Web UI
 
-!!! note "String Headers"
+!!! note "Headers Values"
 
-    Karafka headers values are **always** strings.
+    Karafka headers values can be either a **string** or an **array of strings**, following the Kafka KIP-82 specification.
 
 This can be used for debugging or for example when you want to have a single DLQ topic with per topic strategies:
 
@@ -452,3 +452,12 @@ class KarafkaApp < Karafka::App
   end
 end
 ```
+
+---
+
+## See Also
+
+- [Dead Letter Queue](Dead-Letter-Queue) - Base DLQ feature and fundamental concepts
+- [Delayed Topics](Pro-Delayed-Topics) - Delaying DLQ message reprocessing for transient failures
+- [Error Handling and Back-Off Policy](Operations-Error-Handling-and-Back-Off-Policy) - Understanding Karafka's error handling workflow
+- [Virtual Partitions](Pro-Virtual-Partitions) - Enhanced DLQ behavior with parallel processing

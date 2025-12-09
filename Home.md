@@ -77,10 +77,19 @@
     - [Kubernetes](Operations-Deployment#kubernetes)
     - [Confluent Cloud](Operations-Deployment#confluent-cloud)
     - [Custom OAuth Token Providers](Operations-Deployment#custom-oauth-token-providers)
+- [Persistent Pausing](Operations-Persistent-Pausing)
 - [Signals and States](Operations-Signals-and-States)
 - [Monitoring and Logging](Operations-Monitoring-and-Logging)
 - [Instrumentation Events](Operations-Instrumentation-Events)
 - [Error Handling and back off policy](Operations-Error-Handling-and-Back-Off-Policy)
+- [AWS MSK Guide](Operations-AWS-MSK-Guide)
+
+## Admin
+
+- [Admin API](Admin-API)
+- [ACLs API](Admin-Acls-API)
+- [Configs API](Admin-Configs-API)
+- [Replication API](Admin-Replication-API)
 
 ## Advanced
 
@@ -89,9 +98,6 @@
 - [Active Job](Active-Job)
 - [Dead Letter Queue](Dead-Letter-Queue)
 - [Declarative Topics](Declarative-Topics)
-- [Admin API](Admin-API)
-- [ACLs API](Admin-Acls-API)
-- [Configs API](Admin-Configs-API)
 - [Auto reload of code changes in development](Auto-reload-of-code-changes-in-development)
 - [CLI](CLI)
 - [Integrating with Ruby on Rails and other frameworks](Integrating-with-Ruby-on-Rails-and-other-frameworks)
@@ -195,8 +201,10 @@
 ## Kafka
 
 - [Setting Up Kafka](Kafka-Setting-Up)
+- [Best Practices](Kafka-Best-Practices)
 - [Topic Configuration](Kafka-Topic-Configuration)
 - [Cluster Configuration](Kafka-Cluster-Configuration)
+- [New Rebalance Protocol (KIP-848)](Kafka-New-Rebalance-Protocol)
 
 ## Upgrade Notes
 
@@ -257,3 +265,4 @@ It is recommended to do one major upgrade at a time.
 - [LLM Documentation Guidelines](Development-LLM-Documentation-Guidelines)
 - [Librdkafka Update Release Policy](Development-Librdkafka-Update-Release-Policy)
 - [Karafka Integration Tests Catalog](Development-Karafka-Integration-Tests-Catalog)
+- [Technical Writing](Development-Technical-Writing)

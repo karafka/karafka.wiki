@@ -85,7 +85,7 @@ end
 
 Upon a group rebalance, there are three scenarios affecting the paused partition you are processing:
 
-1. Partition is not revoked because `cooperative-sticky` assignment strategy is in use.
+1. Partition is not revoked because advanced rebalance strategy (KIP-848 or `cooperative-sticky`) is in use.
 2. Partition is revoked and re-assigned to the same process.
 3. Partition is revoked and assigned to a different process.
 
@@ -97,9 +97,24 @@ Upon a group rebalance, there are three scenarios affecting the paused partition
 
     Revocation jobs are also non-blocking for long-running jobs. If the internal workers' batch is full, they will not block polling.
 
-### `cooperative-sticky` rebalance
+### Advanced Rebalance Strategies
 
-Using the `cooperative-sticky` assignment strategy is recommended when using Long-Running Jobs. This can increase overall stability by not triggering revocation of partitions upon rebalances when partition would be re-assigned back:
+Using advanced rebalance strategies is recommended when using Long-Running Jobs. This increases overall stability by not triggering revocation of partitions upon rebalances when partitions would be re-assigned back.
+
+**Recommended (Kafka 4.0+ with KRaft):** Use the [next-generation consumer group protocol (KIP-848)](Kafka-New-Rebalance-Protocol):
+
+```ruby
+class KarafkaApp < Karafka::App
+  setup do |config|
+    config.kafka = {
+      'bootstrap.servers': '127.0.0.1:9092',
+      'group.protocol': 'consumer'
+    }
+  end
+end
+```
+
+**Alternative (Older Kafka versions):** Use the `cooperative-sticky` assignment strategy:
 
 ```ruby
 class KarafkaApp < Karafka::App
@@ -111,6 +126,8 @@ class KarafkaApp < Karafka::App
   end
 end
 ```
+
+Both strategies help avoid unnecessary partition revocations when partitions would be re-assigned back to the same process.
 
 ### Revocation and re-assignment
 
@@ -213,3 +230,12 @@ The Long-Running Jobs feature is designed to handle tasks that take longer to pr
 - Data Cleaning and Preprocessing: Data cleaning and preprocessing can take significant time, especially when dealing with large datasets. The processing of messages may involve tasks such as data validation, data normalization, or data standardization.
 
 These are just a few examples of how Long-Running Jobs can benefit different industries where processing messages takes a significant amount of time. Karafka's Long-Running Jobs feature can be used to develop and manage these jobs, enabling continuous data processing and analysis.
+
+---
+
+## See Also
+
+- [Non-Blocking Jobs](Pro-Non-Blocking-Jobs) - Alias for Long-Running Jobs, same feature with different name
+- [Virtual Partitions](Pro-Virtual-Partitions) - Use with Long-Running Jobs for better throughput on IO-bound tasks
+- [Direct Assignments](Pro-Direct-Assignments) - Alternative consumption model for long-running background processing
+- [Adaptive Iterator](Pro-Adaptive-Iterator) - Efficient data processing for long-running batch operations

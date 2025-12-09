@@ -16,65 +16,65 @@ To use it:
 
 1. Make sure Apache Kafka is running. You can start it by following instructions from [here](Kafka-Setting-Up).
 
-2. Make sure you have the [listed OS commands](#external-shellos-required-commands) available; if not, install them. Not all Docker images and OSes have them out-of-the-box.
+1. Make sure you have the [listed OS commands](#external-shellos-required-commands) available; if not, install them. Not all Docker images and OSes have them out-of-the-box.
 
-3. Add Karafka Web UI to your `Gemfile`:
+1. Add Karafka Web UI to your `Gemfile`:
 
-```shell
-bundle add karafka-web
-```
+    ```shell
+    bundle add karafka-web
+    ```
 
-4. Run the following command to install the karafka-web in your project:
+1. Run the following command to install the karafka-web in your project:
 
-```ruby
-# For production you should add --replication-factor N
-# Where N is the replication factor you want to use in your cluster
-bundle exec karafka-web install
-```
+    ```shell
+    # For production you should add --replication-factor N
+    # Where N is the replication factor you want to use in your cluster
+    bundle exec karafka-web install
+    ```
 
-!!! warning "Karafka Web UI Installation Guidance"
+    !!! warning "Karafka Web UI Installation Guidance"
 
-    Please ensure that `karafka server` is **not** running during the Web UI installation process and that you only start `karafka server` instances **after** running the `karafka-web install` command. Otherwise, if you use `auto.create.topics.enable` set to `true`, Kafka may accidentally create Web UI topics with incorrect settings, which may cause extensive memory usage and various performance issues.
+        Please ensure that `karafka server` is **not** running during the Web UI installation process and that you only start `karafka server` instances **after** running the `karafka-web install` command. Otherwise, if you use `auto.create.topics.enable` set to `true`, Kafka may accidentally create Web UI topics with incorrect settings, which may cause extensive memory usage and various performance issues.
 
-!!! warning "Essential Environment Migration Step"
+    !!! warning "Essential Environment Migration Step"
 
-    After Web UI is installed, `bundle exec karafka-web migrate` has to be executed on **each** of the environments to create all the needed topics with appropriate configurations.
+        After Web UI is installed, `bundle exec karafka-web migrate` has to be executed on **each** of the environments to create all the needed topics with appropriate configurations.
 
-5. Mount the Web interface in your Ruby on Rails application routing:
+1. Mount the Web interface in your Ruby on Rails application routing:
 
-```ruby
-require 'karafka/web'
+    ```ruby
+    require 'karafka/web'
 
-Rails.application.routes.draw do
-  # other routes...
+    Rails.application.routes.draw do
+      # other routes...
 
-  mount Karafka::Web::App, at: '/karafka'
-end
-```
+      mount Karafka::Web::App, at: '/karafka'
+    end
+    ```
 
-Or use it as a standalone Rack application by creating `karafka_web.ru` rackup file with the following content:
+    Or use it as a standalone Rack application by creating `karafka_web.ru` rackup file with the following content:
 
-```ruby
-# Require your application code here and then...
+    ```ruby
+    # Require your application code here and then...
 
-require_relative 'karafka.rb'
+    require_relative 'karafka.rb'
 
-run Karafka::Web::App
-```
+    run Karafka::Web::App
+    ```
 
-!!! tip "`config.ui.sessions.secret` Usage"
+    !!! tip "`config.ui.sessions.secret` Usage"
 
-    The `config.ui.sessions.secret` setting is used exclusively within the context of the Web UI server, such as Puma or Unicorn, and is not utilized outside of the Web UI HTTP application. While this configuration is always required, it does not affect the `karafka server` or any other components except the Web UI.
+        The `config.ui.sessions.secret` setting is used exclusively within the context of the Web UI server, such as Puma or Unicorn, and is not utilized outside of the Web UI HTTP application. While this configuration is always required, it does not affect the `karafka server` or any other components except the Web UI.
 
-    This secret is critical for cookie management and CSRF protection, ensuring secure sessions. It must be consistent across all web server processes in a given environment, meaning there should be one unique secret per environment.
+        This secret is critical for cookie management and CSRF protection, ensuring secure sessions. It must be consistent across all web server processes in a given environment, meaning there should be one unique secret per environment.
 
-6. Enjoy Karafka Web UI.
+1. Enjoy Karafka Web UI.
 
-If you do everything right, you should see this in your browser:
+    If you do everything right, you should see this in your browser:
 
-<p align="center">
-  <img src="https://cdn.karafka.io/assets/misc/printscreens/web-ui.png" alt="Karafka Web UI"/>
-</p>
+    <p align="center">
+      <img src="https://cdn.karafka.io/assets/misc/printscreens/web-ui.png" alt="Karafka Web UI"/>
+    </p>
 
 ## Karafka Web CLI commands
 
@@ -365,6 +365,35 @@ end
 
 By implementing these practices, you ensure that the authentication process for the Karafka Web UI does not expose any sensitive information through timing analysis, thereby maintaining robust security standards.
 
+## Kafka ACL Requirements
+
+When deploying Karafka Web UI in a Kafka cluster with explicit ACLs (Access Control Lists), you need to grant permissions for both the required **topics** and **consumer groups**.
+
+### Required Topics
+
+The following topics need appropriate ACL permissions (typically `Allow: ALL` or at minimum `Read`, `Write`, and `Describe`):
+
+| Topic Name                   | Required For                                      |
+| ---------------------------- | ------------------------------------------------- |
+| `karafka_consumers_reports`  | Core Web UI functionality                         |
+| `karafka_consumers_states`   | Core Web UI functionality                         |
+| `karafka_consumers_metrics`  | Core Web UI functionality                         |
+| `karafka_consumers_commands` | [Commanding](Pro-Web-UI-Commanding) feature (Pro) |
+| `karafka_errors`             | Error tracking                                    |
+
+### Required Consumer Groups
+
+The Web UI uses two consumer groups that need ACL permissions:
+
+| Consumer Group   | Purpose                                                                                                                 |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `karafka_admin`  | Used by the [Admin API](Admin-API) for administrative operations. The Web UI uses this internally for various queries.  |
+| `karafka_web`    | The dedicated consumer group for the Web UI consumer that materializes and processes reporting data.                    |
+
+!!! tip "Prefixed ACLs"
+
+    If your Kafka ACLs use prefixed wildcard permissions (e.g., `karafka_*`), both the topics and consumer groups will be covered by a single prefix rule, simplifying ACL management.
+
 ## Troubleshooting
 
 As mentioned above, the initial setup **requires** you to run `bundle exec karafka-web install` once so Karafka can build the initial data structures needed. Until this happens, upon accessing the Web UI, you may see a 404 error.
@@ -376,7 +405,7 @@ Before reporting an issue, please make sure that:
 - Use `bundle exec karafka-web migrate` to create missing topics
 - You have a working connection with your Kafka cluster
 - The resource you requested exists
-- You have granted correct ACL permissions to the `CLIENT_ID_karafka_admin` consumer group that Web UI uses internally in case of a `Rdkafka::RdkafkaError: Broker: Group authorization failed (group_authorization_failed)` error. You can find more about admin consumer group [here](Admin-API#configuration).
+- You have granted correct ACL permissions for all required topics and consumer groups. See [Kafka ACL Requirements](#kafka-acl-requirements) for details. A `Rdkafka::RdkafkaError: Broker: Group authorization failed (group_authorization_failed)` error typically indicates missing consumer group ACLs.
 
 If you were looking for a given process or other real-time information, the state might have changed, and the information you were looking for may no longer exist.
 
@@ -482,3 +511,12 @@ Furthermore, it's worth noting that if Karafka Web UI detects older schema repor
 Ignoring these older schema reports might introduce slight discrepancies in the metrics. However, this approach is deliberate and is designed to safeguard the system. By ignoring such reports, we ensure that any potential incompatibilities in the reporting do not adversely affect the system's functionality. This serves as a safety mechanism, especially when it was impossible or overlooked to shut down all consumers during an upgrade.
 
 It's therefore highly recommended to refrain from rolling upgrades when updating versions with breaking changes. If such upgrades are inevitable, users can rely on the Karafka Web UI's built-in mechanisms to mitigate risks associated with schema incompatibilities.
+
+---
+
+## See Also
+
+- [Getting Started](Getting-Started) - Quick start guide for Karafka framework
+- [Web UI About](Web-UI-About) - Introduction and overview of Karafka Web UI
+- [Web UI Features](Web-UI-Features) - Comprehensive list of Web UI features and capabilities
+- [Web UI Configuration](Web-UI-Configuration) - Detailed configuration options for Web UI

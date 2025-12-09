@@ -44,35 +44,35 @@ To use connection pools with WaterDrop:
 
 1. **Set up the connection pool** with your desired configuration:
 
-```ruby
-# Basic connection pool setup
-WaterDrop::ConnectionPool.setup(
-  size: 10,
-  timeout: 5_000
-)
-```
+    ```ruby
+    # Basic connection pool setup
+    WaterDrop::ConnectionPool.setup(
+      size: 10,
+      timeout: 5_000
+    )
+    ```
 
-2. **Use the connection pool** to get producers and send messages:
+1. **Use the connection pool** to get producers and send messages:
 
-```ruby
-# Get a producer from the pool and use it
-WaterDrop::ConnectionPool.with do |producer|
-  producer.produce_sync(topic: 'events', payload: 'my message')
-end
+    ```ruby
+    # Get a producer from the pool and use it
+    WaterDrop::ConnectionPool.with do |producer|
+      producer.produce_sync(topic: 'events', payload: 'my message')
+    end
 
-# The producer is automatically returned to the pool
-```
+    # The producer is automatically returned to the pool
+    ```
 
-3. **Close the connection pool** when shutting down your application:
+1. **Close the connection pool** when shutting down your application:
 
-```ruby
-# Close the connection pool when done
-WaterDrop::ConnectionPool.close
-```
+    ```ruby
+    # Close the connection pool when done
+    WaterDrop::ConnectionPool.close
+    ```
 
-!!! note "Auto-Closing in Karafka Applications"
+    !!! note "Auto-Closing in Karafka Applications"
 
-    When using the default connection pool within Karafka framework processes, the connection pool is automatically closed during framework shutdown, similar to how the default producer is handled. You don't need to close it manually in Karafka processes.
+        When using the default connection pool within Karafka framework processes, the connection pool is automatically closed during framework shutdown, similar to how the default producer is handled. You don't need to close it manually in Karafka processes.
 
 ## Working with Transactions
 
@@ -120,7 +120,7 @@ When setting up your connection pool, you can configure:
 | Option    | Required | Value type | Description                                    |
 |-----------|----------|------------|------------------------------------------------|
 | `size`    | true     | Integer    | Maximum number of producer connections in pool |
-| `timeout` | true     | Integer    | Connection timeout in milliseconds            |
+| `timeout` | true     | Integer    | Connection timeout in milliseconds             |
 
 Additional configuration can be provided through a block:
 
@@ -285,12 +285,12 @@ end
 
 WaterDrop provides events for monitoring connection pool lifecycle:
 
-| Event                           | Description                                    |
-|--------------------------------|------------------------------------------------|
-| `connection_pool.created`      | Emitted when a new connection pool is created |
-| `connection_pool.setup`        | Emitted when a connection pool is configured  |
-| `connection_pool.shutdown`     | Emitted when a connection pool shuts down     |
-| `connection_pool.reload`       | Emitted when a connection pool begins reload  |
+| Event                          | Description                                     |
+|--------------------------------|-------------------------------------------------|
+| `connection_pool.created`      | Emitted when a new connection pool is created   |
+| `connection_pool.setup`        | Emitted when a connection pool is configured    |
+| `connection_pool.shutdown`     | Emitted when a connection pool shuts down       |
+| `connection_pool.reload`       | Emitted when a connection pool begins reload    |
 | `connection_pool.reloaded`     | Emitted when a connection pool reload completes |
 
 Subscribe to these events for monitoring:
