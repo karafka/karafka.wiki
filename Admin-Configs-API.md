@@ -3,6 +3,8 @@
 >
 > We highly recommend using our website [docs](https://karafka.io/docs/Admin-Configs-API) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
+> Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
+>
 > Please use [https://karafka.io/docs/Admin-Configs-API](https://karafka.io/docs/Admin-Configs-API).
 
 ---
