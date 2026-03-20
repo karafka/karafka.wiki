@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/FAQ) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Basics-FAQ) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/FAQ) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Basics-FAQ) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/FAQ](https://karafka.io/docs/FAQ).
+> Please use [https://karafka.io/docs/Basics-FAQ](https://karafka.io/docs/Basics-FAQ).
 
 ---
 
