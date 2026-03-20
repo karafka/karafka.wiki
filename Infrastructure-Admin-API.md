@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Admin-API) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Admin-API) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Admin-API) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Admin-API) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Admin-API](https://karafka.io/docs/Admin-API).
+> Please use [https://karafka.io/docs/Infrastructure-Admin-API](https://karafka.io/docs/Infrastructure-Admin-API).
 
 ---
 
@@ -161,7 +161,7 @@ Karafka::Admin.delete_topic(topic_name)
 Karafka provides two distinct approaches for managing and altering topic configurations:
 
 - [Declarative Topics](Declarative-Topics) (Recommended for most cases)
-- [Admin Configs API](Admin-Configs-API) (For lower-level control)
+- [Admin Configs API](Infrastructure-Admin-Configs-API) (For lower-level control)
 
 ### Declarative Topics Approach
 
@@ -620,7 +620,7 @@ Using `:earliest` and `:latest` is vital for managing consumer behavior, ensurin
 
 ## See Also
 
-- [Admin Acls API](Admin-Acls-API) - Manage Kafka ACLs programmatically
-- [Admin Configs API](Admin-Configs-API) - Configure topics and brokers
-- [Admin Replication API](Admin-Replication-API) - Plan replication factor changes
+- [Admin Acls API](Infrastructure-Admin-Acls-API) - Manage Kafka ACLs programmatically
+- [Admin Configs API](Infrastructure-Admin-Configs-API) - Configure topics and brokers
+- [Admin Replication API](Infrastructure-Admin-Replication-API) - Plan replication factor changes
 - [Declarative Topics](Declarative-Topics) - Higher-level topic management approach

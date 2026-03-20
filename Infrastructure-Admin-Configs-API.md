@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Admin-Configs-API) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Admin-Configs-API) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Admin-Configs-API) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Admin-Configs-API) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Admin-Configs-API](https://karafka.io/docs/Admin-Configs-API).
+> Please use [https://karafka.io/docs/Infrastructure-Admin-Configs-API](https://karafka.io/docs/Infrastructure-Admin-Configs-API).
 
 ---
 
@@ -151,5 +151,5 @@ Karafka::Admin::Configs.alter(resource)
 
 ## See Also
 
-- [Admin API](Admin-API) - General admin operations and topic management
+- [Admin API](Infrastructure-Admin-API) - General admin operations and topic management
 - [Librdkafka Configuration](Librdkafka-Configuration) - Available librdkafka configuration options
