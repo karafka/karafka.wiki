@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Operations-Persistent-Pausing) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Consumer-Groups-Persistent-Pausing) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Operations-Persistent-Pausing) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Consumer-Groups-Persistent-Pausing) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Operations-Persistent-Pausing](https://karafka.io/docs/Operations-Persistent-Pausing).
+> Please use [https://karafka.io/docs/Consumer-Groups-Persistent-Pausing](https://karafka.io/docs/Consumer-Groups-Persistent-Pausing).
 
 ---
 
@@ -158,5 +158,5 @@ This approach gives you **persistent, centrally-managed topic pausing** that's p
 - [Filtering API](Pro-Filtering-API) - Complete documentation on creating and using filters
 - [Pausing, Seeking and Rate Limiting](Pausing-Seeking-and-Rate-Limiting) - Understanding pause mechanisms in Karafka
 - [Web UI Commanding: Pause and Resume Partitions](Pro-Web-UI-Commanding#pause-and-resume-partitions) - Emergency partition pausing via Web UI
-- [Error Handling and Back-Off Policy](Operations-Error-Handling-and-Back-Off-Policy) - How Karafka handles automatic pausing on errors
+- [Error Handling and Back-Off Policy](Consumer-Groups-Error-Handling-and-Back-Off-Policy) - How Karafka handles automatic pausing on errors
 - [Transactional offsets pattern](https://mensfeld.pl/2023/06/inside-kafka-enhancing-data-reliability-through-transactional-offsets-with-karafka/) - Related pattern for reliable message processing
