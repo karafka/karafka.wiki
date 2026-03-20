@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Consuming-Messages) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Basics-Consuming-Messages) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Consuming-Messages) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Basics-Consuming-Messages) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Consuming-Messages](https://karafka.io/docs/Consuming-Messages).
+> Please use [https://karafka.io/docs/Basics-Consuming-Messages](https://karafka.io/docs/Basics-Consuming-Messages).
 
 ---
 
@@ -605,4 +605,4 @@ end
 - [Deserialization](Deserialization) - Transform raw message data into structured Ruby objects
 - [Error Handling and Back Off Policy](Operations-Error-Handling-and-Back-Off-Policy) - Handle consumer errors and implement retry strategies
 - [Concurrency and Multithreading](Concurrency-and-Multithreading) - Understand parallel processing and threading in Karafka
-- [Testing](Testing) - Write tests for your message consumers to ensure correct behavior
+- [Testing](Basics-Testing) - Write tests for your message consumers to ensure correct behavior

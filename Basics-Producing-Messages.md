@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Producing-Messages) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Basics-Producing-Messages) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Producing-Messages) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Basics-Producing-Messages) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Producing-Messages](https://karafka.io/docs/Producing-Messages).
+> Please use [https://karafka.io/docs/Basics-Producing-Messages](https://karafka.io/docs/Basics-Producing-Messages).
 
 ---
 
@@ -248,4 +248,4 @@ By leveraging this flexibility in Karafka, you can effectively manage and direct
 - [Transactions](WaterDrop-Transactions) - Implement exactly-once semantics with transactional producers
 - [Piping](Pro-Piping) - Seamlessly forward messages between Kafka topics with enhanced traceability
 - [Multi Cluster Setup](Multi-Cluster-Setup) - Configure and produce to multiple Kafka clusters simultaneously
-- [Consuming Messages](Consuming-Messages) - Learn how to consume the messages you produce
+- [Consuming Messages](Basics-Consuming-Messages) - Learn how to consume the messages you produce

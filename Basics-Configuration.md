@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Configuration) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Basics-Configuration) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Configuration) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Basics-Configuration) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Configuration](https://karafka.io/docs/Configuration).
+> Please use [https://karafka.io/docs/Basics-Configuration](https://karafka.io/docs/Basics-Configuration).
 
 ---
 
@@ -196,7 +196,7 @@ These infrastructural settings are crucial for managing Kafka more efficiently. 
 
 ## See Also
 
-- [Getting Started](Getting-Started) - Initial setup and installation of Karafka for your application
+- [Getting Started](Basics-Getting-Started) - Initial setup and installation of Karafka for your application
 - [Routing](Routing) - Define how messages from topics are received and consumed
 - [Librdkafka Configuration](Librdkafka-Configuration) - Complete reference of librdkafka configuration options
 - [Multi Cluster Setup](Multi-Cluster-Setup) - Configure Karafka to work with multiple Kafka clusters

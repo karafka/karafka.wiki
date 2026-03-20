@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Getting-Started) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Basics-Getting-Started) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Getting-Started) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Basics-Getting-Started) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Getting-Started](https://karafka.io/docs/Getting-Started).
+> Please use [https://karafka.io/docs/Basics-Getting-Started](https://karafka.io/docs/Basics-Getting-Started).
 
 ---
 
@@ -140,8 +140,8 @@ Karafka ships with a full integration test suite that illustrates various use ca
 
 ## See Also
 
-- [Configuration](Configuration) - Configure your Karafka application with framework and librdkafka settings
-- [Consuming Messages](Consuming-Messages) - Learn how to process messages from Kafka topics
-- [Producing Messages](Producing-Messages) - Send messages to Kafka topics using WaterDrop
-- [Testing](Testing) - Test your Karafka consumers and ensure correct message processing
+- [Configuration](Basics-Configuration) - Configure your Karafka application with framework and librdkafka settings
+- [Consuming Messages](Basics-Consuming-Messages) - Learn how to process messages from Kafka topics
+- [Producing Messages](Basics-Producing-Messages) - Send messages to Kafka topics using WaterDrop
+- [Testing](Basics-Testing) - Test your Karafka consumers and ensure correct message processing
 - [Getting Started](Web-UI-Getting-Started) - Set up the Web UI for monitoring and managing your Karafka applications
