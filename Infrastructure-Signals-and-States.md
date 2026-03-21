@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Operations-Signals-and-States) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Signals-and-States) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Operations-Signals-and-States) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Signals-and-States) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Operations-Signals-and-States](https://karafka.io/docs/Operations-Signals-and-States).
+> Please use [https://karafka.io/docs/Infrastructure-Signals-and-States](https://karafka.io/docs/Infrastructure-Signals-and-States).
 
 ---
 
@@ -75,6 +75,6 @@ The Karafka process can be in a few states during its lifecycle, and each has a 
 
 ## See Also
 
-- [Deployment](Operations-Deployment) - Using signals for graceful deployments
+- [Deployment](Infrastructure-Deployment) - Using signals for graceful deployments
 - [Exit codes](Exit-codes) - Understanding exit codes after shutdown
 - [Long Running Jobs](Pro-Long-Running-Jobs) - Handling signals with long-running operations

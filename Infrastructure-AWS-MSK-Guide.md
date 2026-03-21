@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Operations-AWS-MSK-Guide) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-AWS-MSK-Guide) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Operations-AWS-MSK-Guide) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-AWS-MSK-Guide) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Operations-AWS-MSK-Guide](https://karafka.io/docs/Operations-AWS-MSK-Guide).
+> Please use [https://karafka.io/docs/Infrastructure-AWS-MSK-Guide](https://karafka.io/docs/Infrastructure-AWS-MSK-Guide).
 
 ---
 
@@ -367,6 +367,6 @@ Karafka does **not** provide direct support for changing topic replication facto
 
 ## See Also
 
-- [Deployment](Operations-Deployment) - General deployment strategies including AWS
+- [Deployment](Infrastructure-Deployment) - General deployment strategies including AWS
 - [Pro Rotating Credentials](Pro-Rotating-Credentials) - Rotating IAM credentials for MSK
 - [Pro Security](Pro-Security) - Security features including SASL/SCRAM authentication

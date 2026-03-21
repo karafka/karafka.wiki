@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Operations-Deployment) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Deployment) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Operations-Deployment) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Deployment) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Operations-Deployment](https://karafka.io/docs/Operations-Deployment).
+> Please use [https://karafka.io/docs/Infrastructure-Deployment](https://karafka.io/docs/Infrastructure-Deployment).
 
 ---
 
@@ -121,7 +121,7 @@ Please follow the below instructions for both cluster initialization and Karafka
 
 !!! info "AWS MSK Operational Issues Documentation"
 
-    For common issues and operational challenges specific to AWS MSK, please refer to the [AWS MSK Operations Guide](Operations-AWS-MSK-Guide). This guide covers MSK-specific problems and their solutions.
+    For common issues and operational challenges specific to AWS MSK, please refer to the [AWS MSK Operations Guide](Infrastructure-AWS-MSK-Guide). This guide covers MSK-specific problems and their solutions.
 
 ### AWS MSK cluster setup
 
@@ -907,8 +907,8 @@ end
 
 ## See Also
 
-- [Development vs Production](Operations-Development-vs-Production) - Configuration differences between environments
-- [Monitoring and Logging](Operations-Monitoring-and-Logging) - Setting up observability for deployed applications
+- [Development vs Production](Infrastructure-Application-Development-vs-Production) - Configuration differences between environments
+- [Monitoring and Logging](Infrastructure-Monitoring-and-Logging) - Setting up observability for deployed applications
 - [Swarm / Multi Process](Swarm-Multi-Process) - Process-level parallelization for Kubernetes deployments
-- [AWS MSK Guide](Operations-AWS-MSK-Guide) - Detailed AWS MSK troubleshooting and best practices
+- [AWS MSK Guide](Infrastructure-AWS-MSK-Guide) - Detailed AWS MSK troubleshooting and best practices
 - [Env Variables](Env-Variables) - Environment-based configuration management

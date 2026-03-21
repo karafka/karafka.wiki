@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Operations-Development-vs-Production) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Application-Development-vs-Production) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Operations-Development-vs-Production) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Application-Development-vs-Production) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Operations-Development-vs-Production](https://karafka.io/docs/Operations-Development-vs-Production).
+> Please use [https://karafka.io/docs/Infrastructure-Application-Development-vs-Production](https://karafka.io/docs/Infrastructure-Application-Development-vs-Production).
 
 ---
 
@@ -454,7 +454,7 @@ end
 
 ## See Also
 
-- [Deployment](Operations-Deployment) - Production deployment strategies and best practices
+- [Deployment](Infrastructure-Deployment) - Production deployment strategies and best practices
 - [Configuration](Basics-Configuration) - Environment-specific configuration options
 - [Web UI Development vs Production](Web-UI-Development-vs-Production) - Web UI considerations for different environments
-- [Monitoring and Logging](Operations-Monitoring-and-Logging) - Setting up monitoring for production environments
+- [Monitoring and Logging](Infrastructure-Monitoring-and-Logging) - Setting up monitoring for production environments

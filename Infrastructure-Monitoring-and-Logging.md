@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Operations-Monitoring-and-Logging) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Monitoring-and-Logging) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Operations-Monitoring-and-Logging) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Monitoring-and-Logging) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Operations-Monitoring-and-Logging](https://karafka.io/docs/Operations-Monitoring-and-Logging).
+> Please use [https://karafka.io/docs/Infrastructure-Monitoring-and-Logging](https://karafka.io/docs/Infrastructure-Monitoring-and-Logging).
 
 ---
 
@@ -706,7 +706,7 @@ For setup instructions and configuration details, refer to the [DataDog Ruby APM
 
 ## Kubernetes
 
-Kubernetes is an open-source platform for automating the deployment and management of containerized applications. For integrating Karafka with Kubernetes, including liveness probe setup, detailed guidance is provided in the [Deployment section](Operations-Deployment#kubernetes).
+Kubernetes is an open-source platform for automating the deployment and management of containerized applications. For integrating Karafka with Kubernetes, including liveness probe setup, detailed guidance is provided in the [Deployment section](Infrastructure-Deployment#kubernetes).
 
 ## OpenTelemetry
 
@@ -883,8 +883,8 @@ In conclusion, maintaining the stability, performance, and reliability of Karafk
 
 ## See Also
 
-- [Instrumentation Events](Operations-Instrumentation-Events) - Complete reference of all available instrumentation events
-- [Deployment](Operations-Deployment) - Setting up liveness probes and health checks in production
+- [Instrumentation Events](Infrastructure-Instrumentation-Events) - Complete reference of all available instrumentation events
+- [Deployment](Infrastructure-Deployment) - Setting up liveness probes and health checks in production
 - [Web UI Getting Started](Web-UI-Getting-Started) - Visual monitoring and observability with Web UI
 - [Enhanced Inline Insights](Pro-Enhanced-Inline-Insights) - Metrics-based processing and monitoring
 - [Latency and Throughput](Latency-and-Throughput) - Performance monitoring and optimization
