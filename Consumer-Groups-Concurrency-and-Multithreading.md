@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Concurrency-and-Multithreading) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Consumer-Groups-Concurrency-and-Multithreading) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Concurrency-and-Multithreading) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Consumer-Groups-Concurrency-and-Multithreading) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Concurrency-and-Multithreading](https://karafka.io/docs/Concurrency-and-Multithreading).
+> Please use [https://karafka.io/docs/Consumer-Groups-Concurrency-and-Multithreading](https://karafka.io/docs/Consumer-Groups-Concurrency-and-Multithreading).
 
 ---
 
@@ -182,7 +182,7 @@ To address these challenges and enhance parallel processing, Karafka offers seve
 
 - **[Connection Multiplexing](Pro-Multiplexing)**: Establishing multiple connections for the same consumer group allows for independent polling and processing. Each connection handles a subset of partitions, ensuring that a lag in one doesn't halt the polling of others.
 
-- **[Subscription Groups](Concurrency-and-Multithreading#parallel-kafka-connections-within-a-single-consumer-group-subscription-groups)**: Organizes topics into groups for parallel data polling from multiple topics, mitigating lag effects and improving performance by utilizing multiple threads.
+- **[Subscription Groups](Consumer-Groups-Concurrency-and-Multithreading#parallel-kafka-connections-within-a-single-consumer-group-subscription-groups)**: Organizes topics into groups for parallel data polling from multiple topics, mitigating lag effects and improving performance by utilizing multiple threads.
 
 Choosing the right strategy (or combination of strategies) depends on your system's specific characteristics and requirements, including the nature of your workload, the scale of your operations, and your performance goals. Each approach offers different benefits and trade-offs regarding complexity, resource usage, and potential throughput. Therefore, carefully analyzing your system's behavior under various conditions is crucial to determining the most effective path to improved parallelism and performance. For detailed guidance and best practices on implementing these strategies, consulting the dedicated documentation pages on Multiplexing, Non-Blocking Jobs, and other relevant sections of the Karafka documentation is highly recommended.
 

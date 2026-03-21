@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Deserialization) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Consumer-Groups-Deserialization) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Deserialization) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Consumer-Groups-Deserialization) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Deserialization](https://karafka.io/docs/Deserialization).
+> Please use [https://karafka.io/docs/Consumer-Groups-Deserialization](https://karafka.io/docs/Consumer-Groups-Deserialization).
 
 ---
 
@@ -447,7 +447,7 @@ end
 
 ## See Also
 
-- [Routing](Routing) - Learn how to configure topics and deserializers in routing
+- [Routing](Consumer-Groups-Routing) - Learn how to configure topics and deserializers in routing
 - [Testing](Basics-Testing) - Test your custom deserializers and message processing
 - [Error Handling and Back-Off Policy](Consumer-Groups-Error-Handling-and-Back-Off-Policy) - Handle deserialization errors gracefully
-- [Dead Letter Queue](Dead-Letter-Queue) - Route messages with deserialization failures to a DLQ
+- [Dead Letter Queue](Consumer-Groups-Dead-Letter-Queue) - Route messages with deserialization failures to a DLQ

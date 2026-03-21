@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Assignments-Tracking) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Consumer-Groups-Assignments-Tracking) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Assignments-Tracking) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Consumer-Groups-Assignments-Tracking) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Assignments-Tracking](https://karafka.io/docs/Assignments-Tracking).
+> Please use [https://karafka.io/docs/Consumer-Groups-Assignments-Tracking](https://karafka.io/docs/Consumer-Groups-Assignments-Tracking).
 
 ---
 
@@ -46,4 +46,4 @@ end
 
 - [Monitoring and Logging](Infrastructure-Monitoring-and-Logging) - Track consumer assignments and partition distribution
 - [Web UI Features](Web-UI-Features) - Visualize partition assignments in the Web UI
-- [Concurrency and Multithreading](Concurrency-and-Multithreading) - Understanding thread safety with partition assignments
+- [Concurrency and Multithreading](Consumer-Groups-Concurrency-and-Multithreading) - Understanding thread safety with partition assignments
