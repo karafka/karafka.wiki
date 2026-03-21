@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Enhanced-Dead-Letter-Queue) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Dead-Letter-Queue) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Enhanced-Dead-Letter-Queue) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Dead-Letter-Queue) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Enhanced-Dead-Letter-Queue](https://karafka.io/docs/Pro-Enhanced-Dead-Letter-Queue).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Dead-Letter-Queue](https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Dead-Letter-Queue).
 
 ---
 
@@ -284,7 +284,7 @@ end
 
 ### Error Tracking with Virtual Partitions
 
-When using [Virtual Partitions](Pro-Virtual-Partitions), which operate in parallel within a single Kafka partition, Karafka aggregates errors across all virtual partitions. This aggregation means that errors from all virtual partitions are available during the recovery phase, providing a comprehensive view of the issues encountered. This capability is crucial for implementing effective recovery strategies, as it ensures that the error-handling logic can account for the diverse range of errors that may occur across parallel processing threads.
+When using [Virtual Partitions](Pro-Consumer-Groups-Virtual-Partitions), which operate in parallel within a single Kafka partition, Karafka aggregates errors across all virtual partitions. This aggregation means that errors from all virtual partitions are available during the recovery phase, providing a comprehensive view of the issues encountered. This capability is crucial for implementing effective recovery strategies, as it ensures that the error-handling logic can account for the diverse range of errors that may occur across parallel processing threads.
 
 ## Accessing Error Context in DLQ Message Enhancement
 
@@ -460,6 +460,6 @@ end
 ## See Also
 
 - [Dead Letter Queue](Consumer-Groups-Dead-Letter-Queue) - Base DLQ feature and fundamental concepts
-- [Delayed Topics](Pro-Delayed-Topics) - Delaying DLQ message reprocessing for transient failures
+- [Delayed Topics](Pro-Consumer-Groups-Delayed-Topics) - Delaying DLQ message reprocessing for transient failures
 - [Error Handling and Back-Off Policy](Consumer-Groups-Error-Handling-and-Back-Off-Policy) - Understanding Karafka's error handling workflow
-- [Virtual Partitions](Pro-Virtual-Partitions) - Enhanced DLQ behavior with parallel processing
+- [Virtual Partitions](Pro-Consumer-Groups-Virtual-Partitions) - Enhanced DLQ behavior with parallel processing

@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Enhanced-Active-Job) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Active-Job) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Enhanced-Active-Job) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Active-Job) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Enhanced-Active-Job](https://karafka.io/docs/Pro-Enhanced-Active-Job).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Active-Job](https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Active-Job).
 
 ---
 
@@ -48,7 +48,7 @@ end
 
 The above code will ensure that jobs related to the same user will always be dispatched to the same consumer.
 
-We recommend using the `:key` as then it can be used for combining Enhanced Active Job with [Virtual Partitions](Pro-Virtual-Partitions).
+We recommend using the `:key` as then it can be used for combining Enhanced Active Job with [Virtual Partitions](Pro-Consumer-Groups-Virtual-Partitions).
 
 <p align="center">
   <img src="https://karafka.io/assets/misc/charts/enhanced_aj_ordering.svg" />
@@ -278,7 +278,7 @@ For non-VP setup, same error behaviors apply as for standard [Active Job adapter
 
 !!! note
 
-    Please keep in mind that if you use it in combination with [Virtual Partitions](Pro-Virtual-Partitions), marking jobs as consumed (done) will happen only **after** all virtually partitioned consumers finished their work collectively. There is **no** intermediate marking in between jobs in that scenario.
+    Please keep in mind that if you use it in combination with [Virtual Partitions](Pro-Consumer-Groups-Virtual-Partitions), marking jobs as consumed (done) will happen only **after** all virtually partitioned consumers finished their work collectively. There is **no** intermediate marking in between jobs in that scenario.
 
 ## Behaviour on Revocation
 
@@ -296,5 +296,5 @@ For a non-VP setup, the same shutdown behavior applies as for standard [Active J
 
 - [Active Job](Consumer-Groups-Active-Job) - Standard Active Job adapter documentation
 - [Pro Scheduled Messages](Pro-Scheduled-Messages) - Scheduling jobs for future execution
-- [Pro Long-Running Jobs](Pro-Long-Running-Jobs) - Non-blocking job processing
-- [Pro Virtual Partitions](Pro-Virtual-Partitions) - Parallel processing within partitions
+- [Pro Long-Running Jobs](Pro-Consumer-Groups-Long-Running-Jobs) - Non-blocking job processing
+- [Pro Virtual Partitions](Pro-Consumer-Groups-Virtual-Partitions) - Parallel processing within partitions

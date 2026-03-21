@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Virtual-Partitions) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Virtual-Partitions) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Virtual-Partitions) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Virtual-Partitions) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Virtual-Partitions](https://karafka.io/docs/Pro-Virtual-Partitions).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Virtual-Partitions](https://karafka.io/docs/Pro-Consumer-Groups-Virtual-Partitions).
 
 ---
 
@@ -26,7 +26,7 @@ Virtual Partitions solve this problem by providing you with the means to further
 
 !!! tip "Alternative Scaling Approach"
 
-    For CPU-intensive workloads or scenarios where data clustering makes Virtual Partitions less effective, consider [Parallel Segments](Pro-Parallel-Segments), which operate at the consumer group level.
+    For CPU-intensive workloads or scenarios where data clustering makes Virtual Partitions less effective, consider [Parallel Segments](Pro-Consumer-Groups-Parallel-Segments), which operate at the consumer group level.
 
 ## Using Virtual Partitions
 
@@ -788,7 +788,7 @@ Overall, virtual partitions can be beneficial in any industry where large volume
 
 ## See Also
 
-- [Parallel Segments](Pro-Parallel-Segments) - Alternative parallelization strategy optimized for CPU-intensive workloads
-- [Long-Running Jobs](Pro-Long-Running-Jobs) - Use with Virtual Partitions for better throughput on IO-bound tasks
+- [Parallel Segments](Pro-Consumer-Groups-Parallel-Segments) - Alternative parallelization strategy optimized for CPU-intensive workloads
+- [Long-Running Jobs](Pro-Consumer-Groups-Long-Running-Jobs) - Use with Virtual Partitions for better throughput on IO-bound tasks
 - [Concurrency and Multithreading](Consumer-Groups-Concurrency-and-Multithreading) - Understanding Karafka's threading model and Virtual Partitions
 - [Error Handling and Back-Off Policy](Consumer-Groups-Error-Handling-and-Back-Off-Policy) - How errors are handled in Virtual Partitions

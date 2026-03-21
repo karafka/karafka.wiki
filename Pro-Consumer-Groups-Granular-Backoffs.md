@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Granular-Backoffs) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Granular-Backoffs) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Granular-Backoffs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Granular-Backoffs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Granular-Backoffs](https://karafka.io/docs/Pro-Granular-Backoffs).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Granular-Backoffs](https://karafka.io/docs/Pro-Consumer-Groups-Granular-Backoffs).
 
 ---
 
@@ -111,5 +111,5 @@ Granular Backoffs is a powerful feature, allowing for the per-topic customizatio
 ## See Also
 
 - [Error Handling and Back-Off Policy](Consumer-Groups-Error-Handling-and-Back-Off-Policy) - Default error handling and backoff behavior
-- [Enhanced Reliability](Pro-Enhanced-Reliability) - Additional reliability features for production systems
+- [Enhanced Reliability](Pro-Consumer-Groups-Enhanced-Reliability) - Additional reliability features for production systems
 - [Dead Letter Queue](Consumer-Groups-Dead-Letter-Queue) - Handling messages after all retries are exhausted

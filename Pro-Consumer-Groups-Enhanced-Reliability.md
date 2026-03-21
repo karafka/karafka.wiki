@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Enhanced-Reliability) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Reliability) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Enhanced-Reliability) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Reliability) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Enhanced-Reliability](https://karafka.io/docs/Pro-Enhanced-Reliability).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Reliability](https://karafka.io/docs/Pro-Consumer-Groups-Enhanced-Reliability).
 
 ---
 
@@ -47,5 +47,5 @@ For more detailed information on how Enhanced Supervision for Swarm Nodes works 
 ## See Also
 
 - [Error Handling and Back-Off Policy](Consumer-Groups-Error-Handling-and-Back-Off-Policy) - Error handling strategies
-- [Pro Enhanced Dead Letter Queue](Pro-Enhanced-Dead-Letter-Queue) - Advanced DLQ capabilities
-- [Pro Granular Backoffs](Pro-Granular-Backoffs) - Fine-tuned retry control
+- [Pro Enhanced Dead Letter Queue](Pro-Consumer-Groups-Enhanced-Dead-Letter-Queue) - Advanced DLQ capabilities
+- [Pro Granular Backoffs](Pro-Consumer-Groups-Granular-Backoffs) - Fine-tuned retry control

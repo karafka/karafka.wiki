@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Direct-Assignments) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Direct-Assignments) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Direct-Assignments) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Direct-Assignments) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Direct-Assignments](https://karafka.io/docs/Pro-Direct-Assignments).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Direct-Assignments](https://karafka.io/docs/Pro-Consumer-Groups-Direct-Assignments).
 
 ---
 
@@ -88,6 +88,6 @@ Karafka Pro's Direct Assignments feature is a powerful tool that, when used effe
 
 ## See Also
 
-- [Pro Long-Running Jobs](Pro-Long-Running-Jobs) - Non-blocking job processing
-- [Pro Iterator API](Pro-Iterator-API) - Iterator-based message processing
+- [Pro Long-Running Jobs](Pro-Consumer-Groups-Long-Running-Jobs) - Non-blocking job processing
+- [Pro Iterator API](Pro-Consumer-Groups-Iterator-API) - Iterator-based message processing
 - [Routing](Consumer-Groups-Routing) - Routing configuration and patterns

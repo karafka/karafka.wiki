@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Iterator-API) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Iterator-API) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Iterator-API) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Iterator-API) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Iterator-API](https://karafka.io/docs/Pro-Iterator-API).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Iterator-API](https://karafka.io/docs/Pro-Consumer-Groups-Iterator-API).
 
 ---
 
@@ -374,7 +374,7 @@ Overall, the Karafka Pro Iterator API provides a powerful and flexible way to ac
 
 ## See Also
 
-- [Adaptive Iterator](Pro-Adaptive-Iterator) - Enhanced iterator with automatic partition discovery and management
-- [Direct Assignments](Pro-Direct-Assignments) - Manual partition assignment for advanced consumption patterns
+- [Adaptive Iterator](Pro-Consumer-Groups-Adaptive-Iterator) - Enhanced iterator with automatic partition discovery and management
+- [Direct Assignments](Pro-Consumer-Groups-Direct-Assignments) - Manual partition assignment for advanced consumption patterns
 - [Cleaner API](Pro-Cleaner-API) - Memory management for large message payloads
 - [Offset Management](Consumer-Groups-Offset-management) - Understanding offset control with iterators

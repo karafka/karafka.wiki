@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Offset-Metadata-Storage) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Offset-Metadata-Storage) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Offset-Metadata-Storage) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Offset-Metadata-Storage) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Offset-Metadata-Storage](https://karafka.io/docs/Pro-Offset-Metadata-Storage).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Offset-Metadata-Storage](https://karafka.io/docs/Pro-Consumer-Groups-Offset-Metadata-Storage).
 
 ---
 
@@ -288,4 +288,4 @@ Offset Metadata Storage enriches message processing by allowing custom metadata 
 ## See Also
 
 - [Offset management](Consumer-Groups-Offset-management) - Standard offset management
-- [Pro Virtual Partitions](Pro-Virtual-Partitions) - Parallel partition processing
+- [Pro Virtual Partitions](Pro-Consumer-Groups-Virtual-Partitions) - Parallel partition processing

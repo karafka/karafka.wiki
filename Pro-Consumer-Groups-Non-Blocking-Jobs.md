@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Non-Blocking-Jobs) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Non-Blocking-Jobs) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Non-Blocking-Jobs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Non-Blocking-Jobs) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Non-Blocking-Jobs](https://karafka.io/docs/Pro-Non-Blocking-Jobs).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Non-Blocking-Jobs](https://karafka.io/docs/Pro-Consumer-Groups-Non-Blocking-Jobs).
 
 ---
 
@@ -40,12 +40,12 @@ Non-Blocking Jobs are Long-Running Jobs, and `#non_blocking_job` is just an alia
 - Make informed decisions about system architecture based on the job's nature.
 - Maintain a self-documenting codebase that is easier to understand and manage.
 
-Please refer to the [Long-Running Jobs documentation](Pro-Long-Running-Jobs) to better understand this feature.
+Please refer to the [Long-Running Jobs documentation](Pro-Consumer-Groups-Long-Running-Jobs) to better understand this feature.
 
 ---
 
 ## See Also
 
-- [Pro Long-Running Jobs](Pro-Long-Running-Jobs) - Detailed long-running jobs documentation
-- [Pro Virtual Partitions](Pro-Virtual-Partitions) - Parallel processing capabilities
-- [Pro Multiplexing](Pro-Multiplexing) - Multiple connections for parallel processing
+- [Pro Long-Running Jobs](Pro-Consumer-Groups-Long-Running-Jobs) - Detailed long-running jobs documentation
+- [Pro Virtual Partitions](Pro-Consumer-Groups-Virtual-Partitions) - Parallel processing capabilities
+- [Pro Multiplexing](Pro-Consumer-Groups-Multiplexing) - Multiple connections for parallel processing

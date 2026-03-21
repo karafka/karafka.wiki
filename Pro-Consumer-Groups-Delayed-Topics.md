@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Delayed-Topics) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Delayed-Topics) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Delayed-Topics) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Delayed-Topics) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Delayed-Topics](https://karafka.io/docs/Pro-Delayed-Topics).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Delayed-Topics](https://karafka.io/docs/Pro-Consumer-Groups-Delayed-Topics).
 
 ---
 
@@ -160,6 +160,6 @@ Karafka's Delayed Topics is a powerful feature that allows for arbitrary delays 
 ## See Also
 
 - [Scheduled Messages](Pro-Scheduled-Messages) - Alternative time-based message processing approach
-- [Enhanced Dead Letter Queue](Pro-Enhanced-Dead-Letter-Queue) - Using delays for DLQ retry strategies
+- [Enhanced Dead Letter Queue](Pro-Consumer-Groups-Enhanced-Dead-Letter-Queue) - Using delays for DLQ retry strategies
 - [Expiring Messages](Pro-Expiring-Messages) - Skipping messages that become irrelevant over time
 - [Filtering API](Pro-Filtering-API) - Foundation for Delayed Topics implementation
