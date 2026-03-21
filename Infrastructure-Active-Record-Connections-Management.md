@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Active-Record-Connections-Management) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Active-Record-Connections-Management) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Active-Record-Connections-Management) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Active-Record-Connections-Management) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Active-Record-Connections-Management](https://karafka.io/docs/Active-Record-Connections-Management).
+> Please use [https://karafka.io/docs/Infrastructure-Active-Record-Connections-Management](https://karafka.io/docs/Infrastructure-Active-Record-Connections-Management).
 
 ---
 
@@ -80,8 +80,8 @@ Karafka provides automatic database connection management for standard setups. H
 
 ## See Also
 
-- [Integrating with Ruby on Rails and other frameworks](Integrating-with-Ruby-on-Rails-and-other-frameworks) - Set up Karafka with Rails and ActiveRecord
-- [Forking](Forking) - Understand connection handling when using forking and Swarm mode
+- [Integrating with Ruby on Rails and other frameworks](Infrastructure-Integrating-with-Ruby-on-Rails-and-other-frameworks) - Set up Karafka with Rails and ActiveRecord
+- [Forking](Infrastructure-Forking) - Understand connection handling when using forking and Swarm mode
 - [Concurrency and Multithreading](Consumer-Groups-Concurrency-and-Multithreading) - Manage database connections across threads
-- [Resources Management](Resources-Management) - Optimize overall resource usage including database connections
+- [Resources Management](Infrastructure-Resources-Management) - Optimize overall resource usage including database connections
 - [Error Handling and Back Off Policy](Consumer-Groups-Error-Handling-and-Back-Off-Policy) - Handle database connection errors and implement retry strategies

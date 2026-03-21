@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Debugging) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Debugging) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Debugging) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Debugging) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Debugging](https://karafka.io/docs/Debugging).
+> Please use [https://karafka.io/docs/Infrastructure-Debugging](https://karafka.io/docs/Infrastructure-Debugging).
 
 ---
 
@@ -607,7 +607,7 @@ Don't hesitate to get in touch if you still need clarification after following t
 
 ## See Also
 
-- [Problems and Troubleshooting](Problems-and-Troubleshooting) - Common issues and their solutions for Karafka applications
+- [Problems and Troubleshooting](Infrastructure-Problems-and-Troubleshooting) - Common issues and their solutions for Karafka applications
 - [Monitoring and Logging](Infrastructure-Monitoring-and-Logging) - Configure comprehensive logging and monitoring for debugging
 - [Error Handling and Back Off Policy](Consumer-Groups-Error-Handling-and-Back-Off-Policy) - Understand error handling mechanisms and retry logic
 - [Support](Pro-Support) - Access priority support and direct assistance from the Karafka team

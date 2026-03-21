@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Problems-and-Troubleshooting) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Problems-and-Troubleshooting) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Problems-and-Troubleshooting) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Problems-and-Troubleshooting) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Problems-and-Troubleshooting](https://karafka.io/docs/Problems-and-Troubleshooting).
+> Please use [https://karafka.io/docs/Infrastructure-Problems-and-Troubleshooting](https://karafka.io/docs/Infrastructure-Problems-and-Troubleshooting).
 
 ---
 
@@ -38,14 +38,14 @@ When you encounter issues with Karafka, there are several things you can do:
 
 ## Debugging
 
-Karafka now has a dedicated and comprehensive debugging guide that covers troubleshooting message duplication, offset handling, crashes, and other consumer-related issues. To keep things focused, debugging content has been moved out of this document and can be found in the new [Debugging](Debugging) document.
+Karafka now has a dedicated and comprehensive debugging guide that covers troubleshooting message duplication, offset handling, crashes, and other consumer-related issues. To keep things focused, debugging content has been moved out of this document and can be found in the new [Debugging](Infrastructure-Debugging) document.
 
 ---
 
 ## See Also
 
-- [Debugging](Debugging) - Systematic approach to debugging consumer processing issues
+- [Debugging](Infrastructure-Debugging) - Systematic approach to debugging consumer processing issues
 - [Error Handling and Back Off Policy](Consumer-Groups-Error-Handling-and-Back-Off-Policy) - Configure error handling and retry strategies
-- [Broker Failures and Fault Tolerance](Broker-Failures-and-Fault-Tolerance) - Understand how Karafka handles broker failures
+- [Broker Failures and Fault Tolerance](Infrastructure-Broker-Failures-and-Fault-Tolerance) - Understand how Karafka handles broker failures
 - [FAQ](Basics-FAQ) - Frequently asked questions about common Karafka issues
 - [Support](Pro-Support) - Get priority support for complex troubleshooting scenarios

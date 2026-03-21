@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Embedding) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Embedding) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Embedding) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Embedding) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Embedding](https://karafka.io/docs/Embedding).
+> Please use [https://karafka.io/docs/Infrastructure-Embedding](https://karafka.io/docs/Infrastructure-Embedding).
 
 ---
 
@@ -276,5 +276,5 @@ The listener thread priority (internal setting `internal.connection.listener_thr
 
 ## See Also
 
-- [CLI](CLI) - Command-line interface for running Karafka standalone
+- [CLI](Infrastructure-CLI) - Command-line interface for running Karafka standalone
 - [Deployment](Infrastructure-Deployment) - Strategies for deploying Karafka in various environments

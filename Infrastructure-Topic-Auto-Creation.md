@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Topic-Auto-Creation) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Topic-Auto-Creation) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Topic-Auto-Creation) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Topic-Auto-Creation) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Topic-Auto-Creation](https://karafka.io/docs/Topic-Auto-Creation).
+> Please use [https://karafka.io/docs/Infrastructure-Topic-Auto-Creation](https://karafka.io/docs/Infrastructure-Topic-Auto-Creation).
 
 ---
 
@@ -86,7 +86,7 @@ This behavior ensures topics are created only when there's actual data to store,
 
 ## See Also
 
-- [Declarative Topics](Declarative-Topics) - Manage topic creation explicitly as code for production environments
+- [Declarative Topics](Infrastructure-Declarative-Topics) - Manage topic creation explicitly as code for production environments
 - [Admin API](Infrastructure-Admin-API) - Programmatically create and manage topics
 - [Usage](WaterDrop-Usage) - Understand producer behavior that triggers topic auto-creation
 - [Configuration](Basics-Configuration) - Configure allow.auto.create.topics and related settings

@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Forking) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Forking) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Forking) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Forking) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Forking](https://karafka.io/docs/Forking).
+> Please use [https://karafka.io/docs/Infrastructure-Forking](https://karafka.io/docs/Infrastructure-Forking).
 
 ---
 
@@ -22,7 +22,7 @@ When forking Ruby processes, ensuring there are no active connections to Kafka i
 
 ## Karafka's Swarm Forking Strategy
 
-Karafka uses forking in its [Swarm Mode](Swarm-Multi-Process). This process is carefully designed to ensure that forks occur only when no Kafka connections are active. After forking, new connections are established in the child processes, thus maintaining clean and safe operations.
+Karafka uses forking in its [Swarm Mode](Infrastructure-Swarm-Multi-Process). This process is carefully designed to ensure that forks occur only when no Kafka connections are active. After forking, new connections are established in the child processes, thus maintaining clean and safe operations.
 
 ## Forking Issues on macOS
 
@@ -62,6 +62,6 @@ Forking in Ruby applications that use Karafka and `librdkafka` requires careful 
 
 ## See Also
 
-- [Swarm Multi-Process](Swarm-Multi-Process) - Karafka's multi-process mode using forking
-- [Resources Management](Resources-Management) - Managing resources across forked processes
-- [Active Record Connections Management](Active-Record-Connections-Management) - Handling database connections when forking
+- [Swarm Multi-Process](Infrastructure-Swarm-Multi-Process) - Karafka's multi-process mode using forking
+- [Resources Management](Infrastructure-Resources-Management) - Managing resources across forked processes
+- [Active Record Connections Management](Infrastructure-Active-Record-Connections-Management) - Handling database connections when forking

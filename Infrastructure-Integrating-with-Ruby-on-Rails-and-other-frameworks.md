@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Integrating-with-Ruby-on-Rails-and-other-frameworks) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Integrating-with-Ruby-on-Rails-and-other-frameworks) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Integrating-with-Ruby-on-Rails-and-other-frameworks) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Integrating-with-Ruby-on-Rails-and-other-frameworks) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Integrating-with-Ruby-on-Rails-and-other-frameworks](https://karafka.io/docs/Integrating-with-Ruby-on-Rails-and-other-frameworks).
+> Please use [https://karafka.io/docs/Infrastructure-Integrating-with-Ruby-on-Rails-and-other-frameworks](https://karafka.io/docs/Infrastructure-Integrating-with-Ruby-on-Rails-and-other-frameworks).
 
 ---
 
@@ -55,7 +55,7 @@ After that, ensure that your application is loaded before setting up and booting
 ## See Also
 
 - [Active Job](Consumer-Groups-Active-Job) - Integrate Karafka with Rails ActiveJob for background processing
-- [Active Record Connections Management](Active-Record-Connections-Management) - Manage database connections in Karafka consumers
+- [Active Record Connections Management](Infrastructure-Active-Record-Connections-Management) - Manage database connections in Karafka consumers
 - [Producing Messages](Basics-Producing-Messages) - Send messages to Kafka from Rails controllers and models
 - [Deployment](Infrastructure-Deployment) - Deploy Karafka alongside Rails applications in production
 - [Getting Started](Basics-Getting-Started) - Initial setup and installation instructions for Karafka

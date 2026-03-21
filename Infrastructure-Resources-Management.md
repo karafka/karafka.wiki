@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Resources-Management) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-Resources-Management) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Resources-Management) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-Resources-Management) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Resources-Management](https://karafka.io/docs/Resources-Management).
+> Please use [https://karafka.io/docs/Infrastructure-Resources-Management](https://karafka.io/docs/Infrastructure-Resources-Management).
 
 ---
 
@@ -208,7 +208,7 @@ Karafka is designed to efficiently handle high-throughput message processing, le
 ## See Also
 
 - [Concurrency and Multithreading](Consumer-Groups-Concurrency-and-Multithreading) - Configure threading and parallel processing for optimal performance
-- [Swarm Multi Process](Swarm-Multi-Process) - Use multi-process architecture for CPU-intensive workloads
-- [Latency and Throughput](Latency-and-Throughput) - Optimize message processing speed and system throughput
+- [Swarm Multi Process](Infrastructure-Swarm-Multi-Process) - Use multi-process architecture for CPU-intensive workloads
+- [Latency and Throughput](Infrastructure-Latency-and-Throughput) - Optimize message processing speed and system throughput
 - [Virtual Partitions](Pro-Virtual-Partitions) - Scale processing beyond Kafka partition limits
 - [Deployment](Infrastructure-Deployment) - Deploy Karafka with appropriate resource allocation in production

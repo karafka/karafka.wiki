@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/CLI) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Infrastructure-CLI) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/CLI) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Infrastructure-CLI) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/CLI](https://karafka.io/docs/CLI).
+> Please use [https://karafka.io/docs/Infrastructure-CLI](https://karafka.io/docs/Infrastructure-CLI).
 
 ---
 
@@ -111,11 +111,11 @@ Results are grouped by severity using color-coded output. Each finding includes 
 
 ## Karafka Swarm
 
-Swarm has its own section. You can read about it [here](Swarm-Multi-Process).
+Swarm has its own section. You can read about it [here](Infrastructure-Swarm-Multi-Process).
 
 ## Declarative Topics
 
-Declarative Topics managament via the CLI has its own section. You can read about that [here](Declarative-Topics).
+Declarative Topics managament via the CLI has its own section. You can read about that [here](Infrastructure-Declarative-Topics).
 
 ## Routing Patterns
 
@@ -127,4 +127,4 @@ Routing Patterns managament via the CLI has its own section. You can read about 
 
 - [Getting Started](Basics-Getting-Started) - Initial setup and basic CLI usage
 - [Deployment](Infrastructure-Deployment) - Using CLI commands in production environments
-- [Env Variables](Env-Variables) - Environment variables affecting CLI behavior
+- [Env Variables](Infrastructure-Env-Variables) - Environment variables affecting CLI behavior
