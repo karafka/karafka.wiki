@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Expiring-Messages) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Expiring-Messages) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Expiring-Messages) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Expiring-Messages) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Expiring-Messages](https://karafka.io/docs/Pro-Expiring-Messages).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Expiring-Messages](https://karafka.io/docs/Pro-Consumer-Groups-Expiring-Messages).
 
 ---
 
@@ -99,6 +99,6 @@ In summary, while both features deal with message lifecycle management, they ope
 
 ## See Also
 
-- [Filtering API](Pro-Filtering-API) - Foundation for Expiring Messages and custom message filtering
+- [Filtering API](Pro-Consumer-Groups-Filtering-API) - Foundation for Expiring Messages and custom message filtering
 - [Delayed Topics](Pro-Consumer-Groups-Delayed-Topics) - Processing messages at specific future times
 - [Dead Letter Queue](Consumer-Groups-Dead-Letter-Queue) - Handling expired messages that need review

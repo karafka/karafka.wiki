@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Filtering-API) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Filtering-API) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Filtering-API) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Filtering-API) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Filtering-API](https://karafka.io/docs/Pro-Filtering-API).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Filtering-API](https://karafka.io/docs/Pro-Consumer-Groups-Filtering-API).
 
 ---
 
@@ -57,8 +57,8 @@ end
 If you are looking for more extensive examples, you can check out the implementations of:
 
 - `Karafka::Pro::Processing::Filters::Delayer` - used as a part of the [Delayed Jobs](Pro-Consumer-Groups-Delayed-Topics) feature.
-- `Karafka::Pro::Processing::Filters::Expirer` - used as a part of the [Expiring Messages](Pro-Expiring-Messages) feature
-- `Karafka::Pro::Processing::Filters::Throttler` - used as a part of the [Rate Limiting](Pro-Rate-Limiting) feature.
+- `Karafka::Pro::Processing::Filters::Expirer` - used as a part of the [Expiring Messages](Pro-Consumer-Groups-Expiring-Messages) feature
+- `Karafka::Pro::Processing::Filters::Throttler` - used as a part of the [Rate Limiting](Pro-Consumer-Groups-Rate-Limiting) feature.
 
 ### Filters Lifecycle
 
@@ -325,4 +325,4 @@ Karafka Filtering API is a powerful tool that allows developers to process incom
 
 - [Persistent Pausing](Consumer-Groups-Persistent-Pausing) - Implementing persistent topic pausing using Filtering API with feature flags
 - [Pausing, Seeking and Rate Limiting](Consumer-Groups-Pausing-Seeking-and-Rate-Limiting) - Understanding pause mechanisms in Karafka
-- [Rate Limiting](Pro-Rate-Limiting) - Another feature built on top of the Filtering API
+- [Rate Limiting](Pro-Consumer-Groups-Rate-Limiting) - Another feature built on top of the Filtering API

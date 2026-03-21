@@ -1,11 +1,11 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Rate-Limiting) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Pro-Consumer-Groups-Rate-Limiting) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Rate-Limiting) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Pro-Consumer-Groups-Rate-Limiting) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Pro-Rate-Limiting](https://karafka.io/docs/Pro-Rate-Limiting).
+> Please use [https://karafka.io/docs/Pro-Consumer-Groups-Rate-Limiting](https://karafka.io/docs/Pro-Consumer-Groups-Rate-Limiting).
 
 ---
 
@@ -79,6 +79,6 @@ In summary, the Rate Limiting mechanism in Karafka provides a flexible way to co
 
 ## See Also
 
-- [Filtering API](Pro-Filtering-API) - Foundation for Rate Limiting and custom consumption flow control
+- [Filtering API](Pro-Consumer-Groups-Filtering-API) - Foundation for Rate Limiting and custom consumption flow control
 - [Pausing, Seeking and Rate Limiting](Consumer-Groups-Pausing-Seeking-and-Rate-Limiting) - Understanding pause mechanisms and network impact
 - [Persistent Pausing](Consumer-Groups-Persistent-Pausing) - Implementing persistent topic pausing for maintenance
