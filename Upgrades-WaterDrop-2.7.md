@@ -12,8 +12,6 @@
 
 # Upgrading to WaterDrop 2.7
 
-**PLEASE MAKE SURE TO READ AND APPLY THEM!**
-
 ## `wait_timeout` Configuration No Longer Needed
 
 The `wait_timeout` WaterDrop configuration option is no longer needed. You can safely remove it.
