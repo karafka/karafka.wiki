@@ -1,16 +1,16 @@
 > [!IMPORTANT]
-> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Consumer-Groups-Offset-Rewind-After-Broker-Failure) documentation.
+> GitHub Wiki is just a mirror of our [online](https://karafka.io/docs/Consumer-Groups-Offset-Rewind) documentation.
 >
-> We highly recommend using our website [docs](https://karafka.io/docs/Consumer-Groups-Offset-Rewind-After-Broker-Failure) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
+> We highly recommend using our website [docs](https://karafka.io/docs/Consumer-Groups-Offset-Rewind) due to Github Wiki limitations. Only some illustrations, links, screencasts, and code examples will work here, and the formatting may be broken.
 >
 > Additionally, this wiki is only periodically synced and may be slightly outdated compared to the website documentation.
 >
-> Please use [https://karafka.io/docs/Consumer-Groups-Offset-Rewind-After-Broker-Failure](https://karafka.io/docs/Consumer-Groups-Offset-Rewind-After-Broker-Failure).
+> Please use [https://karafka.io/docs/Consumer-Groups-Offset-Rewind](https://karafka.io/docs/Consumer-Groups-Offset-Rewind).
 
 ---
 
 
-# Consumer Lag Spikes and Offset Resets After Broker Events
+# Consumer Lag Spikes and Offset Resets
 
 A specific failure pattern can cause consumer lag to jump suddenly from near zero to the full topic retention window - potentially hours or days of lag - then slowly drain over time before repeating on a regular schedule. This document explains the two main causes of this pattern, how to tell them apart, and what to do about each.
 
