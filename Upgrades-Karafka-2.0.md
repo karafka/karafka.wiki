@@ -326,7 +326,7 @@ To mitigate this you need to:
 
 ## Topic mappers are no longer supported
 
-!!! note
+!!! note "Note"
 
     Unless you used Heroku, you can probably skip this section.
 
