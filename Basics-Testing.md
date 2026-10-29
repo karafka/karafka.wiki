@@ -57,7 +57,7 @@ Once included in your RSpec setup, this library will provide you with a special 
 - `#produce` - the method sends message to the consumer instance.
 - `#produce_to` - the method sends a message to a specific consumer instance (useful when multiple consumer groups listen to the same topic).
 - `#produced_messages` - the method contains all the messages "sent" to Kafka during spec execution.
-- `#consumer_messages` - the method returns the array of messages used to build the consumer's batch.
+- `#consumer_messages` - the method returns all messages delivered to consumers in the spec. With one consumer, this array builds the consumer's batch, so changing it changes the batch. When several consumers receive messages in one spec, each consumer's batch holds only its own messages, and changing this array does not change any batch.
 
 !!! warning "Message Buffering"
 
@@ -96,6 +96,10 @@ RSpec.describe InlineBatchConsumer do
   end
 end
 ```
+
+!!! note "The First Message Sets the Consumer Partition"
+
+    The `partition:` option of `#produce` and `#produce_to` sets the partition of the message (`message.partition`), the batch (`messages.metadata.partition`), and the consumer (`consumer.partition`). The default partition is `0`. A real consumer works on one partition, so the first message produced to a consumer sets the batch and consumer partition. Later messages with another partition keep their own `message.partition`, but they do not change the batch or consumer partition, and no error is raised. In the example above, the first message has no `partition:`, so the batch and consumer partition stay `0`, and only the second message has partition `2`. When you use several consumers in one spec, each consumer takes the partition from its own first message.
 
 If your consumers use `producer` to dispatch messages, you can check its operations as well:
 
@@ -434,7 +438,7 @@ Your Minitest environment is configured with Karafka testing capabilities. You h
 - `#produce` - "Sends" messages to the consumer instance.
 - `#produce_to` - "Sends" a message to a specific consumer instance (useful when multiple consumer groups listen to the same topic).
 - `#produced_messages` - Contains all messages "sent" to Kafka during test execution.
-- `#consumer_messages` - Returns the array of messages used to build the consumer's batch.
+- `#consumer_messages` - Returns all messages delivered to consumers in the test. With one consumer, this array builds the consumer's batch, so changing it changes the batch. When several consumers receive messages in one test, each consumer's batch holds only its own messages, and changing this array does not change any batch.
 
 !!! warning "Message Buffering"
 
@@ -476,6 +480,10 @@ class InlineBatchConsumerTest < ActiveSupport::TestCase
   end
 end
 ```
+
+!!! note "The First Message Sets the Consumer Partition"
+
+    The `partition:` option of `#produce` and `#produce_to` sets the partition of the message (`message.partition`), the batch (`messages.metadata.partition`), and the consumer (`@consumer.partition`). The default partition is `0`. A real consumer works on one partition, so the first message produced to a consumer sets the batch and consumer partition. Later messages with another partition keep their own `message.partition`, but they do not change the batch or consumer partition, and no error is raised. In the example above, the first message has no `partition:`, so the batch and consumer partition stay `0`, and only the second message has partition `2`. When you use several consumers in one test, each consumer takes the partition from its own first message.
 
 If your consumers use `producer` to dispatch messages, you can check its operations as well:
 
