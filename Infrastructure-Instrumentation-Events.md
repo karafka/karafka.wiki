@@ -47,6 +47,7 @@ Below is a list of the instrumentation events available in Karafka. Depending on
 ### Client Events
 
 - `client.events_poll`
+- `client.offsets.committed`
 - `client.pause`
 - `client.reset`
 - `client.resume`
