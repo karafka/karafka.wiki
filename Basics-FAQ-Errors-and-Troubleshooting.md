@@ -55,7 +55,7 @@ You need to modify the `docker-compose.yml` `KAFKA_ADVERTISED_LISTENERS` value. 
 
 If you see such messages in your logs:
 
-```shell
+```text
 Fatal error: Broker: Static consumer fenced by other consumer with same group.instance.id
 ```
 
@@ -95,7 +95,7 @@ To group both reports of the first case in your error tracker, use the error cod
 
 ## Why am I seeing an `Implement this in a subclass` error?
 
-```shell
+```text
 [bc01b9e1535f] Consume job for ExampleConsumer on my_topic started
 Worker processing failed due to an error: Implement this in a subclass
 ```
@@ -126,7 +126,7 @@ end
 
 If you are seeing the following error:
 
-```shell
+```text
 `validate!':
 {:kafka=>"Unsupported value "SSL" for configuration property "security.protocol":
  OpenSSL not available at build time"} (Karafka::Errors::InvalidConfigurationError)
@@ -156,7 +156,7 @@ You can read more about sync [here](https://docs.ruby-lang.org/en/3.3/IO.html#me
 
 If you are getting following error after upgrading `karafka` and `karafka-core`:
 
-```shell
+```text
 SSL handshake failed: error:0A000086:SSL routines::certificate verify failed:
 broker certificate could not be verified, verify that ssl.ca.location is correctly configured or
 root CA certificates are installed (brew install openssl) (after 170ms in state SSL_HANDSHAKE)
@@ -488,7 +488,7 @@ When running a Rails application with Karafka and Puma on macOS, hitting the Kar
 
 The error message is usually along the lines of:
 
-```shell
+```text
 objc[<pid>]: +[NSCharacterSet initialize]
 may have been in progress in another thread when fork() was called.
 We cannot safely call it or ignore it in the fork() child process.
@@ -551,7 +551,7 @@ By following these steps, you should be able to resolve the "Broker: Not enough 
 
 This error:
 
-```shell
+```text
 No provider for SASL mechanism GSSAPI:
   recompile librdkafka with libsasl2 or openssl support.
   Current build options: PLAIN SASL_SCRAM OAUTHBEARER (Rdkafka::Config::ClientCreationError)
@@ -583,7 +583,7 @@ consumer.close
 
 This will generate logs. Look for lines containing `builtin.features` that list `ssl` and `sasl_scram`:
 
-```shell
+```text
 rdkafka#consumer-1 initialized (builtin.features gzip,snappy,ssl,sasl,regex,lz4, \
   sasl_gssapi,sasl_plain,sasl_scram,plugins,zstd,sasl_oauthbearer,http,oidc, GCC \
   GXX PKGCONFIG INSTALL GNULD LDS C11THREADS LIBDL PLUGINS ZLIB SSL SASL_CYRUS \
