@@ -111,7 +111,7 @@ It is recommended to stop Karafka server instances and then remove and recreate 
 
 When you attempt to stop Karafka, you may notice the following information in your logs:
 
-```shell
+```text
 Received SIGINT system signal
 Stopping Karafka server
 Forceful Karafka server stop
@@ -397,7 +397,7 @@ You can configure it the same way as Karafka support for SCRAM described [here](
 
 If you are seeing the following error when starting Karafka:
 
-```shell
+```text
 {:topics=>"all topic names within a single consumer group must be unique"}
 (Karafka::Errors::InvalidConfigurationError)
 ```
