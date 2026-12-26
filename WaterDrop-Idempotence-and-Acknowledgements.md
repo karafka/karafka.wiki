@@ -137,7 +137,7 @@ In this scenario:
 
 ## Replication Factor vs `min.insync.replicas`
 
-<table border="1">
+<table>
   <thead>
     <tr>
       <th>Aspect</th>
